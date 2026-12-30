@@ -409,7 +409,7 @@ main:focus {
 
 .statement {
   padding: var(--s3) var(--gutter);
-  font: 600 var(--section) / var(--tight) var(--mono);
+  font: 600 var(--section) / var(--tight) var(--sans);
   text-wrap: balance;
 }
 
@@ -453,7 +453,7 @@ h1 {
 
 .lead {
   max-width: 48ch;
-  font: 400 var(--title) / var(--loose) var(--mono);
+  font: 400 var(--title) / var(--loose) var(--sans);
 }
 
 .scene {
@@ -592,7 +592,7 @@ html:not(.js) .scene {
 
 .about-lead {
   max-width: 24ch;
-  font: 600 var(--section) / var(--tight) var(--mono);
+  font: 600 var(--section) / var(--tight) var(--sans);
 }
 
 .about-text p:not([class]) {
@@ -868,7 +868,7 @@ html:not(.js) .case:target {
 .case-text .dark figcaption {
   max-width: 65ch;
   padding-inline: var(--gutter);
-  font: 400 var(--body) / var(--loose) var(--mono);
+  font: 400 var(--body) / var(--loose) var(--sans);
 }
 
 .diagram {
