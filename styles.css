@@ -12,6 +12,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Roboto";
+  src: url("assets/fonts/roboto-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
 /* Colours come from the Figma variables. Orange is the only accent for links and
    buttons, always with black text or on black: white on orange fails contrast. */
 :root {
@@ -25,6 +32,17 @@
   --blue: #94c4f4;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans: "Roboto", system-ui, sans-serif;
+
+  /* Type: five sizes and two weights (400 and 600). JetBrains Mono for titles, leads
+     and labels, Roboto for reading. Each step is 1.2 times the last, 1.25 on desktop. */
+  --small: 0.875rem;
+  --body: 1rem;
+  --title: 1.2rem;
+  --section: 1.44rem;
+  --display: clamp(1.728rem, 8.8vw, 2.074rem);
+  --tight: 1.2;
+  --open: 1.5;
+
   --bar: 4rem;
   --gutter: 1rem;
 }
@@ -49,7 +67,7 @@ body {
   margin: 0;
   background: var(--grey);
   color: var(--black);
-  font: 400 1rem/1.6 var(--sans);
+  font: 400 var(--body) / 1.55 var(--sans);
 }
 
 h1,
@@ -63,6 +81,30 @@ ul {
 ul {
   padding: 0;
   list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font: 600 var(--section) / var(--tight) var(--mono);
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--title);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 600;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 img,
@@ -148,14 +190,13 @@ main:focus {
 }
 
 .brand {
-  font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .bar ul {
   display: flex;
   gap: 0.75rem;
-  font-size: 0.8125rem;
+  font-size: var(--small);
 }
 
 /* Buttons */
@@ -172,7 +213,7 @@ main:focus {
   min-height: 3rem;
   padding: 0.5rem 1.25rem;
   border: 2px solid var(--black);
-  font: 400 1rem/1.4 var(--mono);
+  font: 400 var(--body) / 1.4 var(--mono);
 }
 
 .btn {
@@ -202,7 +243,7 @@ main:focus {
   padding: 0.125rem 0.5rem;
   background: var(--black);
   color: var(--white);
-  font: 400 0.875rem/1.5 var(--mono);
+  font: 400 var(--small) / var(--open) var(--mono);
 }
 
 .visually-hidden {
@@ -212,15 +253,6 @@ main:focus {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* Section titles */
-h2 {
-  font: 700 1.5rem/1.3 var(--mono);
-}
-
-h3 {
-  font: 700 1.25rem/1.3 var(--mono);
 }
 
 /* Stage: the portrait is sticky and the sections scroll past it.
@@ -269,18 +301,20 @@ h3 {
 }
 
 h1 {
-  font: 400 1.75rem/1.25 var(--mono);
+  font-size: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 .role {
   display: block;
-  font-size: 2rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.intro {
-  max-width: 26rem;
-  font: 400 1.125rem/1.5 var(--mono);
+/* One style for every opening line: hero, About, contact and case studies. */
+.lead {
+  max-width: 48ch;
+  font: 400 var(--title) / var(--open) var(--mono);
 }
 
 /* Projects: the gaps between cards let the portrait show through. */
@@ -347,7 +381,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.75rem;
-  font: 400 0.875rem/1.5 var(--mono);
+  font: 400 var(--small) / var(--open) var(--mono);
 }
 
 /* Topics are not filters, so they are plain text with a slash between them. */
@@ -380,10 +414,6 @@ h1 {
 
 .about-card p:not([class]) {
   max-width: 60ch;
-}
-
-.lead {
-  font: 700 1.125rem/1.5 var(--mono);
 }
 
 /* Case study modals */
@@ -431,7 +461,7 @@ html:not(.js) .case:target {
 }
 
 .case-bar h2 {
-  font-size: 1.25rem;
+  font-size: var(--title);
 }
 
 /* Focus lands on the title only to announce the dialog. */
@@ -483,7 +513,7 @@ html:not(.js) .case:target {
 
 .case-text figcaption {
   margin-top: 0.5rem;
-  font: 400 0.875rem/1.5 var(--mono);
+  font: 400 var(--small) / var(--open) var(--mono);
 }
 
 /* Contact and footer */
@@ -541,12 +571,16 @@ html:not(.js) .case:target {
   }
 
   .brand {
-    font-size: 1.25rem;
+    font-size: var(--title);
+  }
+
+  .case-bar h2 {
+    font-size: var(--section);
   }
 
   .bar ul {
     gap: 1rem;
-    font-size: 1rem;
+    font-size: var(--body);
   }
 
   .bar li + li {
@@ -594,19 +628,10 @@ html:not(.js) .case:target {
 }
 
 @media (min-width: 60rem) {
-  h1 {
-    font-size: 2.25rem;
-  }
-
-  .role {
-    font-size: 2.75rem;
-  }
-
-  .hero h2,
-  .about h2,
-  .contact h2,
-  .case-bar h2 {
-    font-size: 2rem;
+  :root {
+    --title: 1.25rem;
+    --section: 1.953rem;
+    --display: 2.441rem;
   }
 
   /* Text column on the left, portrait pinned on the right. */
