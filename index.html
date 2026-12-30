@@ -113,8 +113,7 @@
           <img src="assets/signing-together.webp" width="1194" height="834" loading="lazy" alt="">
         </div>
         <div class="scene-text">
-          <p class="flag">Draft text</p>
-          <p class="lead">A tablet storybook for hearing parents and their deaf children to learn British Sign Language together.</p>
+          <p class="lead">A story-based app concept that helps hearing parents learn British Sign Language (BSL) with their child.</p>
           <ul class="tags" aria-label="Topics">
             <li>Tablet</li>
             <li>Accessibility</li>
@@ -203,14 +202,13 @@
       <header class="case-cover">
         <h2 id="case-1" tabindex="-1"><span>Signing </span><span>Together</span></h2>
         <div class="case-intro">
-          <p class="flag">Draft text</p>
-          <p class="lead">A tablet storybook for hearing parents and their deaf children to learn British Sign Language together.</p>
+          <p class="lead">A story-based app concept that helps hearing parents learn British Sign Language (BSL) with their child.</p>
         </div>
         <dl class="facts">
-          <div><dt>Role</dt><dd>UX Designer, individual project</dd></div>
-          <div><dt>Context</dt><dd>MA UX Design, Falmouth University</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Evidence</dt><dd>Figma prototype, not tested with families yet</dd></div>
+          <div><dt>Role</dt><dd>Research, UX/UI design, prototyping and testing</dd></div>
+          <div><dt>Context</dt><dd>Major Project, MA User Experience Design, Falmouth University</dd></div>
+          <div><dt>Duration</dt><dd>24 weeks, including 12 weeks of design and testing</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Claude Code, Weave, Nano Banana, GPT Image</dd></div>
         </dl>
         <div class="media media-tablet">
           <img src="assets/signing-together.webp" width="1194" height="834" loading="lazy"
@@ -223,45 +221,75 @@
       </div>
       <div class="case-text">
         <section>
-          <h3>Problem</h3>
-          <p>Hearing parents of deaf children, or children with hearing loss, need British Sign Language (BSL) to communicate with them. The project proposes that they learn it together.</p>
+          <h3>Overview</h3>
+          <p>More than 90% of deaf children are born to hearing parents (Wright et al., 2021). Many of these parents need to learn a new language while family life carries on around them.</p>
+          <p>Signing Together is a tablet prototype for hearing parents of Deaf or hard of hearing children aged 4 to 9. A short illustrated story pauses at six everyday signs in BSL. Parents can watch each sign, practise it, share it with their child and save it to “My signs”.</p>
         </section>
         <section>
-          <h3>Who it is for</h3>
-          <p>A parent and child sharing one tablet. The text speaks to the adult, who leads the reading and the practice.</p>
+          <h3>The challenge</h3>
+          <p>Learning signs is only part of communication. Parents also need to get their child’s attention, wait and take turns.</p>
+          <p><strong>How might a short story help parents practise these moments at home?</strong></p>
         </section>
         <div class="slots">
           <p class="slot">Images: story scenes from “The party”, to be added</p>
         </div>
+        <section>
+          <h3>Research and testing</h3>
+          <p>I reviewed the literature and existing tools, then ran think-aloud sessions with six hearing parents, all BSL beginners.</p>
+        </section>
+        <figure class="diagram">
+          <figcaption>What six parents showed me</figcaption>
+          <ol>
+            <li><strong>Round 1: wireframe</strong> Three parents. The story felt true to family life, but parents could not replay or slow down the sign. Two wanted to rehearse alone before showing their child.</li>
+            <li><strong>Round 2: HTML prototype</strong> Three parents. The calm tone and three-step guidance worked. The sign was still a placeholder, so parents could not test the main task. They also asked who made the signs and whether Deaf signers had checked them.</li>
+          </ol>
+        </figure>
+        <div class="slots">
+          <p class="slot">Images: round 1 wireframe, to be added</p>
+          <p class="slot">Images: round 2 HTML prototype, to be added</p>
+        </div>
         <section class="decisions">
           <h3>Key decisions</h3>
           <div class="feature">
-            <p><strong>A story instead of a word list.</strong> In “The party”, a child with a hearing device feels lost at a noisy party and a parent notices. Signs appear when the scene calls for them.</p>
+            <p><strong>From “together” to “ready, then together”.</strong> I had assumed parents and children would do every step together. The final sign screen loops, pauses on tap and has a Normal and Slow option, so parents can practise first.</p>
           </div>
           <ul>
-            <li><strong>Practice as a pair.</strong> Each sign has a demonstration, its meaning and three steps to try together. It plays at normal or slow speed.</li>
-            <li><strong>Sound written as text.</strong> Captions describe the setting, such as “[Quiet room]”.</li>
-            <li><strong>Into daily life.</strong> Families save signs in “My signs”, and the last screen suggests using one at a calm moment.</li>
+            <li><strong>Accuracy before visual style.</strong> I tried using AI to redraw the signs on the story characters, but the results were not accurate enough to copy. I redrew frames from BSL SignBank as a neutral signer instead. A specialist with BSL experience checked every final sign.</li>
+            <li><strong>Words that do not blame the child.</strong> The specialist suggested changing “Pain” to “Confused”, because “Pain” felt almost medical. The new sign points to the noisy party, not to a problem with the child.</li>
+            <li><strong>Clearer guidance and controls.</strong> “Sign it together” was too vague for beginners. I replaced it with three clear steps, added pressed and saved states, and renamed the Scrapbook “My signs”.</li>
           </ul>
         </section>
         <figure class="diagram">
-          <figcaption>From the story to daily life</figcaption>
+          <figcaption>The final design</figcaption>
           <ol>
-            <li><strong>Story</strong> A scene calls for a sign.</li>
-            <li><strong>Sign</strong> A demonstration and its meaning, at normal or slow speed.</li>
-            <li><strong>Practice</strong> Three steps to try as a pair.</li>
-            <li><strong>My signs</strong> The family saves it.</li>
-            <li><strong>Daily life</strong> They use it at a calm moment.</li>
+            <li><strong>Story</strong> Read and tap a sign moment.</li>
+            <li><strong>Sign</strong> Watch it at normal or slow speed.</li>
+            <li><strong>Steps</strong> Follow three short ones, with optional practice.</li>
+            <li><strong>Back to the story</strong> Carry on reading.</li>
+            <li><strong>My signs</strong> Save the useful ones.</li>
           </ol>
         </figure>
         <section>
-          <h3>Where it stands</h3>
-          <p>A Figma prototype with one full story of eight scenes, six sign screens and a notebook of saved signs. It has no test data from families yet.</p>
+          <h3>Captions</h3>
+          <p>Captions can be off, in English or in BSL.</p>
         </section>
-        <div class="slots">
-          <p class="slot">Diagram: research findings, to be added</p>
-          <p class="slot">Images: sketches and wireframes, to be added</p>
-        </div>
+        <section>
+          <h3>What I learned from testing</h3>
+          <ul>
+            <li><strong>Supported:</strong> getting attention and taking turns are real needs for these parents.</li>
+            <li><strong>Changed:</strong> shared use needs a step where the parent can practise first.</li>
+            <li><strong>Not tested:</strong> whether parents can reproduce the signs, how they respond to the neutral signer, and the final changes in Figma.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Reflection</h3>
+          <p>No Deaf adult reviewed the prototype, and this is its most important limitation. I would involve Deaf adults from the start and include BSL interpretation in the budget.</p>
+          <p>The project also changed how I use AI. It can change how a sign looks, but the sign still needs a reliable source and a qualified person to check it.</p>
+        </section>
+        <section>
+          <h3>Next step</h3>
+          <p>Test the real signs with parents, then develop a small library of stories with Deaf signers and a partner in Deaf education.</p>
+        </section>
       </div>
       <a class="case-next tone-2" href="#the-lost-traveller" data-next>
         <span class="btn">Next case study</span>
