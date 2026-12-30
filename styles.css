@@ -279,6 +279,11 @@ main:focus {
   margin: 1.5rem calc(-2rem - var(--gutter)) 0;
 }
 
+/* Pattern behind the portrait at About. tiles.js sets its size and place. */
+.backdrop {
+  position: absolute;
+}
+
 .portrait-box {
   position: relative;
   aspect-ratio: 1152 / 960;
@@ -402,6 +407,7 @@ h1 {
   gap: 1rem;
   justify-items: start;
   padding: 1.5rem;
+  border: 2px solid var(--black);
   background: var(--white);
   pointer-events: auto;
 }

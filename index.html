@@ -63,64 +63,43 @@
       </section>
 
       <div class="portrait" data-tiles>
+        <!-- The About pattern from the Figma file, one row of letters per grid row. tiles.js repeats it to fill the screen behind the portrait. -->
+        <canvas class="backdrop" aria-hidden="true" data-rows="oooooo.......ooooo yyyyyy.......yyyyy ttttt........ttttt ccccc........ccccc ccccc........ccccc ccccc........ccccc bbbbb........bbbbb .ccch........cckcc ccccv........cckcc cccchk.......ckdcc ccccck......cccccc ccccc........ccccc ccc...........cccc c...............cc .................."></canvas>
         <div class="portrait-box">
           <img src="assets/portrait.webp" width="1152" height="960" fetchpriority="high"
                alt="Portrait of Dan Cardoso: short curly dark hair, a beard, round glasses and a green jumper. Coloured square tiles cover the face until the About section, where it is clear.">
-          <!-- data-steps: one letter per layout, in scroll order. "." means no tile. The last two layouts leave the face clear. -->
+          <!-- data-steps: one letter per layout, in scroll order. "." means no tile. The last two leave the face clear. -->
           <svg viewBox="0 0 1152 960" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
-            <use href="#tile-o" x="0" y="0" data-steps=".......o" opacity="0"/>
-            <use href="#tile-o" x="64" y="0" data-steps=".......o" opacity="0"/>
-            <use href="#tile-o" x="128" y="0" data-steps=".......o" opacity="0"/>
-            <use href="#tile-o" x="192" y="0" data-steps=".......o" opacity="0"/>
-            <use href="#tile-o" x="256" y="0" data-steps=".......o" opacity="0"/>
-            <use href="#tile-o" x="320" y="0" data-steps=".......o" opacity="0"/>
             <use href="#tile-d" x="768" y="0" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="832" y="0" data-steps="......do" opacity="0"/>
-            <use href="#tile-v" x="896" y="0" data-steps="......vo" opacity="0"/>
-            <use href="#tile-o" x="960" y="0" data-steps=".......o" opacity="0"/>
-            <use href="#tile-o" x="1024" y="0" data-steps=".......o" opacity="0"/>
-            <use href="#tile-o" x="1088" y="0" data-steps=".......o" opacity="0"/>
-            <use href="#tile-y" x="0" y="64" data-steps=".......y" opacity="0"/>
-            <use href="#tile-v" x="64" y="64" data-steps="......vy" opacity="0"/>
-            <use href="#tile-t" x="128" y="64" data-steps="......ty" opacity="0"/>
-            <use href="#tile-t" x="192" y="64" data-steps="......ty" opacity="0"/>
-            <use href="#tile-t" x="256" y="64" data-steps="......ty" opacity="0"/>
-            <use href="#tile-t" x="320" y="64" data-steps="......ty" opacity="0"/>
-            <use href="#tile-y" x="832" y="64" data-steps=".......y" opacity="0"/>
-            <use href="#tile-v" x="896" y="64" data-steps="......vy" opacity="0"/>
-            <use href="#tile-d" x="960" y="64" data-steps="......dy" opacity="0"/>
-            <use href="#tile-y" x="1024" y="64" data-steps=".......y" opacity="0"/>
-            <use href="#tile-y" x="1088" y="64" data-steps=".......y" opacity="0"/>
-            <use href="#tile-t" x="0" y="128" data-steps=".......t" opacity="0"/>
-            <use href="#tile-v" x="64" y="128" data-steps="......vt" opacity="0"/>
-            <use href="#tile-t" x="128" y="128" data-steps=".......t" opacity="0"/>
-            <use href="#tile-k" x="192" y="128" data-steps="......kt" opacity="0"/>
-            <use href="#tile-k" x="256" y="128" data-steps="......kt" opacity="0"/>
-            <use href="#tile-t" x="832" y="128" data-steps=".......t" opacity="0"/>
-            <use href="#tile-o" x="896" y="128" data-steps="......ot" opacity="0"/>
-            <use href="#tile-d" x="960" y="128" data-steps="......dt" opacity="0"/>
-            <use href="#tile-t" x="1024" y="128" data-steps=".......t" opacity="0"/>
-            <use href="#tile-t" x="1088" y="128" data-steps=".......t" opacity="0"/>
-            <use href="#tile-c" x="0" y="192" data-steps=".......c" opacity="0"/>
-            <use href="#tile-v" x="64" y="192" data-steps="......vc" opacity="0"/>
-            <use href="#tile-h" x="128" y="192" data-steps="......hc" opacity="0"/>
-            <use href="#tile-d" x="192" y="192" data-steps="......dc" opacity="0"/>
-            <use href="#tile-y" x="256" y="192" data-steps="......yc" opacity="0"/>
+            <use href="#tile-d" x="832" y="0" data-steps="......d." opacity="0"/>
+            <use href="#tile-v" x="896" y="0" data-steps="......v." opacity="0"/>
+            <use href="#tile-v" x="64" y="64" data-steps="......v." opacity="0"/>
+            <use href="#tile-t" x="128" y="64" data-steps="......t." opacity="0"/>
+            <use href="#tile-t" x="192" y="64" data-steps="......t." opacity="0"/>
+            <use href="#tile-t" x="256" y="64" data-steps="......t." opacity="0"/>
+            <use href="#tile-t" x="320" y="64" data-steps="......t." opacity="0"/>
+            <use href="#tile-v" x="896" y="64" data-steps="......v." opacity="0"/>
+            <use href="#tile-d" x="960" y="64" data-steps="......d." opacity="0"/>
+            <use href="#tile-v" x="64" y="128" data-steps="......v." opacity="0"/>
+            <use href="#tile-k" x="192" y="128" data-steps="......k." opacity="0"/>
+            <use href="#tile-k" x="256" y="128" data-steps="......k." opacity="0"/>
+            <use href="#tile-o" x="896" y="128" data-steps="......o." opacity="0"/>
+            <use href="#tile-d" x="960" y="128" data-steps="......d." opacity="0"/>
+            <use href="#tile-v" x="64" y="192" data-steps="......v." opacity="0"/>
+            <use href="#tile-h" x="128" y="192" data-steps="......h." opacity="0"/>
+            <use href="#tile-d" x="192" y="192" data-steps="......d." opacity="0"/>
+            <use href="#tile-y" x="256" y="192" data-steps="......y." opacity="0"/>
             <use href="#tile-k" x="320" y="192" data-steps="......k." opacity="0"/>
             <use href="#tile-d" x="384" y="192" data-steps="dc.cd..."/>
             <use href="#tile-v" x="448" y="192" data-steps="vvvhhh.."/>
             <use href="#tile-k" x="640" y="192" data-steps="kkcwwd.."/>
             <use href="#tile-v" x="704" y="192" data-steps="vvdhhc.."/>
-            <use href="#tile-c" x="832" y="192" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="896" y="192" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="960" y="192" data-steps=".......c" opacity="0"/>
-            <use href="#tile-o" x="1024" y="192" data-steps="......oc" opacity="0"/>
-            <use href="#tile-o" x="1088" y="192" data-steps="......oc" opacity="0"/>
-            <use href="#tile-c" x="0" y="256" data-steps=".......c" opacity="0"/>
-            <use href="#tile-c" x="64" y="256" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="128" y="256" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="192" y="256" data-steps="......dc" opacity="0"/>
-            <use href="#tile-h" x="256" y="256" data-steps="......hc" opacity="0"/>
+            <use href="#tile-d" x="896" y="192" data-steps="......d." opacity="0"/>
+            <use href="#tile-o" x="1024" y="192" data-steps="......o." opacity="0"/>
+            <use href="#tile-o" x="1088" y="192" data-steps="......o." opacity="0"/>
+            <use href="#tile-d" x="128" y="256" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="192" y="256" data-steps="......d." opacity="0"/>
+            <use href="#tile-h" x="256" y="256" data-steps="......h." opacity="0"/>
             <use href="#tile-c" x="320" y="256" data-steps="......c." opacity="0"/>
             <use href="#tile-c" x="384" y="256" data-steps="cc.dd..."/>
             <use href="#tile-b" x="448" y="256" data-steps="bbvooh.."/>
@@ -129,115 +108,85 @@
             <use href="#tile-v" x="640" y="256" data-steps="vtohby.."/>
             <use href="#tile-v" x="704" y="256" data-steps="vtohby.."/>
             <use href="#tile-v" x="768" y="256" data-steps="vtohby.."/>
-            <use href="#tile-c" x="832" y="256" data-steps=".......c" opacity="0"/>
-            <use href="#tile-c" x="896" y="256" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="960" y="256" data-steps="......dc" opacity="0"/>
-            <use href="#tile-o" x="1024" y="256" data-steps="......oc" opacity="0"/>
-            <use href="#tile-o" x="1088" y="256" data-steps="......oc" opacity="0"/>
-            <use href="#tile-c" x="0" y="320" data-steps=".......c" opacity="0"/>
-            <use href="#tile-c" x="64" y="320" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="128" y="320" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="192" y="320" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="256" y="320" data-steps="......cc" opacity="0"/>
+            <use href="#tile-d" x="960" y="256" data-steps="......d." opacity="0"/>
+            <use href="#tile-o" x="1024" y="256" data-steps="......o." opacity="0"/>
+            <use href="#tile-o" x="1088" y="256" data-steps="......o." opacity="0"/>
+            <use href="#tile-d" x="128" y="320" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="192" y="320" data-steps="......d." opacity="0"/>
+            <use href="#tile-c" x="256" y="320" data-steps="......c." opacity="0"/>
             <use href="#tile-o" x="448" y="320" data-steps="ohbyvo.."/>
             <use href="#tile-o" x="512" y="320" data-steps="ohbyvo.."/>
             <use href="#tile-y" x="576" y="320" data-steps="ywbtko.."/>
             <use href="#tile-y" x="640" y="320" data-steps="yhotvy.."/>
             <use href="#tile-h" x="704" y="320" data-steps="hhovvy.."/>
             <use href="#tile-v" x="768" y="320" data-steps="vtohby.."/>
-            <use href="#tile-c" x="832" y="320" data-steps="..c..dbc" opacity="0"/>
-            <use href="#tile-b" x="896" y="320" data-steps="......bc" opacity="0"/>
-            <use href="#tile-h" x="960" y="320" data-steps="......hc" opacity="0"/>
-            <use href="#tile-h" x="1024" y="320" data-steps="......hc" opacity="0"/>
-            <use href="#tile-c" x="1088" y="320" data-steps=".......c" opacity="0"/>
-            <use href="#tile-b" x="0" y="384" data-steps=".......b" opacity="0"/>
-            <use href="#tile-b" x="64" y="384" data-steps=".......b" opacity="0"/>
-            <use href="#tile-b" x="128" y="384" data-steps="......bb" opacity="0"/>
-            <use href="#tile-c" x="192" y="384" data-steps="......cb" opacity="0"/>
-            <use href="#tile-w" x="256" y="384" data-steps="......wb" opacity="0"/>
+            <use href="#tile-c" x="832" y="320" data-steps="..c..db." opacity="0"/>
+            <use href="#tile-b" x="896" y="320" data-steps="......b." opacity="0"/>
+            <use href="#tile-h" x="960" y="320" data-steps="......h." opacity="0"/>
+            <use href="#tile-h" x="1024" y="320" data-steps="......h." opacity="0"/>
+            <use href="#tile-b" x="128" y="384" data-steps="......b." opacity="0"/>
+            <use href="#tile-c" x="192" y="384" data-steps="......c." opacity="0"/>
+            <use href="#tile-w" x="256" y="384" data-steps="......w." opacity="0"/>
             <use href="#tile-o" x="448" y="384" data-steps="ootyyb.."/>
             <use href="#tile-o" x="512" y="384" data-steps="ootyyb.."/>
             <use href="#tile-k" x="576" y="384" data-steps="kkkwww.."/>
             <use href="#tile-t" x="640" y="384" data-steps="ttobby.."/>
             <use href="#tile-t" x="704" y="384" data-steps="ttobby.."/>
             <use href="#tile-v" x="768" y="384" data-steps="vtohby.."/>
-            <use href="#tile-v" x="832" y="384" data-steps="..v..h.b" opacity="0"/>
-            <use href="#tile-b" x="896" y="384" data-steps=".......b" opacity="0"/>
-            <use href="#tile-k" x="960" y="384" data-steps="......kb" opacity="0"/>
-            <use href="#tile-v" x="1024" y="384" data-steps="......vb" opacity="0"/>
-            <use href="#tile-b" x="1088" y="384" data-steps=".......b" opacity="0"/>
-            <use href="#tile-c" x="64" y="448" data-steps=".......c" opacity="0"/>
-            <use href="#tile-c" x="128" y="448" data-steps=".......c" opacity="0"/>
-            <use href="#tile-o" x="192" y="448" data-steps="......oc" opacity="0"/>
-            <use href="#tile-o" x="256" y="448" data-steps="......oh" opacity="0"/>
+            <use href="#tile-v" x="832" y="384" data-steps="..v..h.." opacity="0"/>
+            <use href="#tile-k" x="960" y="384" data-steps="......k." opacity="0"/>
+            <use href="#tile-v" x="1024" y="384" data-steps="......v." opacity="0"/>
+            <use href="#tile-o" x="192" y="448" data-steps="......o." opacity="0"/>
+            <use href="#tile-o" x="256" y="448" data-steps="......o." opacity="0"/>
             <use href="#tile-o" x="448" y="448" data-steps="ootyyb.."/>
             <use href="#tile-o" x="512" y="448" data-steps="ootyyb.."/>
             <use href="#tile-y" x="640" y="448" data-steps="yyvtth.."/>
-            <use href="#tile-c" x="832" y="448" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="896" y="448" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="960" y="448" data-steps="......dk" opacity="0"/>
-            <use href="#tile-d" x="1024" y="448" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="1088" y="448" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="0" y="512" data-steps=".......c" opacity="0"/>
-            <use href="#tile-c" x="64" y="512" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="128" y="512" data-steps="......dc" opacity="0"/>
-            <use href="#tile-o" x="192" y="512" data-steps="......ow" opacity="0"/>
-            <use href="#tile-o" x="256" y="512" data-steps="......ov" opacity="0"/>
+            <use href="#tile-d" x="896" y="448" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="960" y="448" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="1024" y="448" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="1088" y="448" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="128" y="512" data-steps="......d." opacity="0"/>
+            <use href="#tile-o" x="192" y="512" data-steps="......o." opacity="0"/>
+            <use href="#tile-o" x="256" y="512" data-steps="......o." opacity="0"/>
             <use href="#tile-c" x="640" y="512" data-steps="cchddv.."/>
             <use href="#tile-d" x="704" y="512" data-steps="ddhccv.."/>
             <use href="#tile-o" x="768" y="512" data-steps="owwykk.."/>
-            <use href="#tile-c" x="832" y="512" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="896" y="512" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="960" y="512" data-steps="......ck" opacity="0"/>
-            <use href="#tile-d" x="1024" y="512" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="1088" y="512" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="0" y="576" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="64" y="576" data-steps="......dc" opacity="0"/>
-            <use href="#tile-h" x="128" y="576" data-steps="......hc" opacity="0"/>
-            <use href="#tile-h" x="192" y="576" data-steps="......hw" opacity="0"/>
-            <use href="#tile-h" x="256" y="576" data-steps=".......h" opacity="0"/>
-            <use href="#tile-k" x="320" y="576" data-steps=".......k" opacity="0"/>
+            <use href="#tile-d" x="896" y="512" data-steps="......d." opacity="0"/>
+            <use href="#tile-c" x="960" y="512" data-steps="......c." opacity="0"/>
+            <use href="#tile-d" x="1024" y="512" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="1088" y="512" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="64" y="576" data-steps="......d." opacity="0"/>
+            <use href="#tile-h" x="128" y="576" data-steps="......h." opacity="0"/>
+            <use href="#tile-h" x="192" y="576" data-steps="......h." opacity="0"/>
             <use href="#tile-v" x="448" y="576" data-steps="v..h...."/>
             <use href="#tile-h" x="512" y="576" data-steps="h..v...."/>
             <use href="#tile-h" x="576" y="576" data-steps="hdyvct.."/>
-            <use href="#tile-c" x="832" y="576" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="896" y="576" data-steps="......dk" opacity="0"/>
-            <use href="#tile-c" x="960" y="576" data-steps="......cd" opacity="0"/>
-            <use href="#tile-k" x="1024" y="576" data-steps="......kc" opacity="0"/>
-            <use href="#tile-d" x="1088" y="576" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="0" y="640" data-steps=".......c" opacity="0"/>
-            <use href="#tile-c" x="64" y="640" data-steps=".......c" opacity="0"/>
-            <use href="#tile-c" x="128" y="640" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="192" y="640" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="256" y="640" data-steps=".......c" opacity="0"/>
-            <use href="#tile-k" x="320" y="640" data-steps=".......k" opacity="0"/>
+            <use href="#tile-d" x="896" y="576" data-steps="......d." opacity="0"/>
+            <use href="#tile-c" x="960" y="576" data-steps="......c." opacity="0"/>
+            <use href="#tile-k" x="1024" y="576" data-steps="......k." opacity="0"/>
+            <use href="#tile-d" x="1088" y="576" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="192" y="640" data-steps="......d." opacity="0"/>
             <use href="#tile-k" x="448" y="640" data-steps="k..w...."/>
-            <use href="#tile-d" x="768" y="640" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="832" y="640" data-steps="......cc" opacity="0"/>
-            <use href="#tile-w" x="896" y="640" data-steps="......wc" opacity="0"/>
-            <use href="#tile-d" x="960" y="640" data-steps="......dc" opacity="0"/>
-            <use href="#tile-t" x="1024" y="640" data-steps="......tc" opacity="0"/>
-            <use href="#tile-d" x="1088" y="640" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="0" y="704" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="64" y="704" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="128" y="704" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="192" y="704" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="256" y="704" data-steps=".......c" opacity="0"/>
-            <use href="#tile-k" x="832" y="704" data-steps="......kc" opacity="0"/>
-            <use href="#tile-c" x="896" y="704" data-steps="......cc" opacity="0"/>
-            <use href="#tile-d" x="960" y="704" data-steps="......dc" opacity="0"/>
-            <use href="#tile-w" x="1024" y="704" data-steps="......wc" opacity="0"/>
-            <use href="#tile-d" x="1088" y="704" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="0" y="768" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="64" y="768" data-steps=".......c" opacity="0"/>
-            <use href="#tile-c" x="128" y="768" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="896" y="768" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="960" y="768" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="1024" y="768" data-steps="......dc" opacity="0"/>
-            <use href="#tile-d" x="1088" y="768" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="0" y="832" data-steps=".......c" opacity="0"/>
-            <use href="#tile-d" x="1024" y="832" data-steps="......dc" opacity="0"/>
-            <use href="#tile-c" x="1088" y="832" data-steps=".......c" opacity="0"/>
+            <use href="#tile-d" x="768" y="640" data-steps="......d." opacity="0"/>
+            <use href="#tile-c" x="832" y="640" data-steps="......c." opacity="0"/>
+            <use href="#tile-w" x="896" y="640" data-steps="......w." opacity="0"/>
+            <use href="#tile-d" x="960" y="640" data-steps="......d." opacity="0"/>
+            <use href="#tile-t" x="1024" y="640" data-steps="......t." opacity="0"/>
+            <use href="#tile-d" x="1088" y="640" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="64" y="704" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="128" y="704" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="192" y="704" data-steps="......d." opacity="0"/>
+            <use href="#tile-k" x="832" y="704" data-steps="......k." opacity="0"/>
+            <use href="#tile-c" x="896" y="704" data-steps="......c." opacity="0"/>
+            <use href="#tile-d" x="960" y="704" data-steps="......d." opacity="0"/>
+            <use href="#tile-w" x="1024" y="704" data-steps="......w." opacity="0"/>
+            <use href="#tile-d" x="1088" y="704" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="0" y="768" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="896" y="768" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="960" y="768" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="1024" y="768" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="1088" y="768" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="1024" y="832" data-steps="......d." opacity="0"/>
           </svg>
         </div>
       </div>
