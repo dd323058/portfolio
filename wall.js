@@ -165,6 +165,8 @@
     const dot = photo.width / 18;
     size(back, width, height, ratio);
     const spot = (from, i) => Math.round((from + i * dot) * ratio);
+    // The checks are one full tile each: finer ones compete with the face.
+    const calm = (type, c, r) => (type === 'c' || type === 'd' ? ((c + r) % 2 ? 'k' : 'w') : type);
     pattern = [];
     for (let r = -Math.ceil(top / dot); r < 15; r++) {
       for (let c = -Math.ceil(left / dot); left + c * dot < width; c++) {
@@ -174,7 +176,7 @@
           y: spot(top, r),
           w: spot(left, c + 1) - spot(left, c),
           h: spot(top, r + 1) - spot(top, r),
-          type: inside && inside !== '.' ? inside : base[Math.abs(r) % base.length],
+          type: calm(inside && inside !== '.' ? inside : base[Math.abs(r) % base.length], c, r),
           delay: noise(c, r, 3),
           tile: '',
           changedAt: -MIN_GAP,

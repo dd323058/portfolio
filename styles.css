@@ -531,29 +531,54 @@ html:not(.js) .scene {
   margin-top: 8%;
 }
 
-/* About: the face shows alone first, then the card arrives. */
+/* About: the face shows alone first, then the text arrives as two solid blocks,
+   like large pixels: the title, and a narrower one for reading. */
 .about {
   margin-top: 120vh;
-  padding: 88vh var(--gutter) var(--s4);
+  padding-top: 88vh;
 }
 
 .about-card {
+  container-type: inline-size;
+}
+
+.about h2 {
+  padding: var(--s4) var(--gutter) var(--s3);
+  background: var(--black);
+  color: var(--white);
+  font: 800 27cqw / 0.82 var(--mono);
+  letter-spacing: -0.05em;
+}
+
+.about h2 span {
+  display: block;
+}
+
+.about-text {
   display: grid;
-  gap: var(--s2);
+  gap: var(--s3);
   justify-items: start;
-  padding: var(--s3);
-  border: var(--line) solid var(--black);
+  padding: var(--s4) var(--gutter) var(--s6);
   background: var(--white);
 }
 
-.about-card img {
+.about-text img {
   width: 100%;
   height: auto;
   background: var(--grey);
 }
 
-.about-card p:not([class]) {
-  max-width: 60ch;
+.about-lead {
+  max-width: 24ch;
+  font: 600 var(--section) / var(--tight) var(--mono);
+}
+
+.about-text p:not([class]) {
+  max-width: 52ch;
+}
+
+.about-text .facts {
+  width: 100%;
 }
 
 /* The phones drift at different speeds. No script, and only where the browser supports it. */
@@ -1156,17 +1181,33 @@ html:not(.js) .case:target {
   }
 
   .about {
-    display: grid;
-    align-items: center;
-    justify-items: start;
-    min-height: 100vh;
     margin-top: 170vh;
-    padding-block: var(--s8);
+    padding-top: 0;
   }
 
+  /* As tall as the screen, and always narrower than the space beside the face. */
   .about-card {
-    width: min(27rem, 33vw);
-    padding: var(--s4);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    width: min(42vw, 58vw - 26vh);
+    min-height: 100vh;
+  }
+
+  .about h2 {
+    display: grid;
+    align-content: end;
+    padding-top: calc(var(--s6) + var(--s2));
+  }
+
+  .about-text p:not([class]) {
+    font-size: var(--title);
+  }
+
+  .about-text {
+    width: 88%;
+    padding-block: var(--s3) var(--s4);
+    padding-right: var(--s4);
+    border-right: var(--line) solid var(--black);
   }
 
   .contact {
@@ -1199,7 +1240,7 @@ html:not(.js) .case:target {
   }
 
   .case-intro,
-  .facts {
+  .case-cover .facts {
     grid-column: 1 / span 4;
     align-self: start;
   }
