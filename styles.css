@@ -603,20 +603,156 @@ html:not(.js) .scene {
   width: 100%;
 }
 
+.projects .scene {
+  isolation: isolate;
+}
+
+.scene .media,
+.scene::before {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.scene::before {
+  --unit: clamp(2.5rem, 6.5vw, 7rem);
+  content: "";
+  z-index: -1;
+  align-self: end;
+  justify-self: end;
+  width: calc(var(--unit) * 4);
+  height: calc(var(--unit) * 3);
+  margin: 0 calc(-1 * var(--gutter)) calc(-1 * var(--unit)) 0;
+  background: var(--white);
+  clip-path: polygon(0 33.4%, 25% 33.4%, 25% 0, 100% 0, 100% 100%, 75% 100%, 75% 66.7%, 50% 66.7%, 50% 100%, 25% 100%, 25% 66.7%, 0 66.7%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .media-phones img {
+    .stage {
+      timeline-scope: --about;
+    }
+
+    .scene {
+      --near: 24vh;
+      --middle: 16vh;
+      --far: 6vh;
+      view-timeline: --scene block;
+    }
+
+    .about {
+      view-timeline: --about block;
+    }
+
+    .scene h3,
+    .scene .media-tablet,
+    .scene .media-phones img,
+    .scene-text,
+    .scene::before,
+    .scene::after {
+      animation: plane linear both;
+      animation-timeline: --scene;
+    }
+
+    .scene h3 {
+      --leave: -14vh;
+    }
+
+    .scene .media-tablet,
+    .scene .media-phones img {
+      --enter: var(--middle);
+      --leave: -4vh;
+    }
+
+    .scene .media-phones img:nth-child(1) {
+      --enter: var(--far);
+      --leave: -8vh;
+    }
+
+    .scene .media-phones img:nth-child(2) {
+      --enter: var(--near);
+      --leave: 0vh;
+    }
+
+    .scene-text {
+      --enter: var(--near);
+    }
+
+    .scene::before {
+      --enter: -12vh;
+      --leave: -8vh;
+    }
+
+    @media (min-width: 60rem) {
+      .scene {
+        --near: 44vh;
+        --middle: 28vh;
+        --far: 12vh;
+      }
+
+      .scene-text {
+        --enter: 6vh;
+      }
+
+      .scene::before {
+        --enter: -24vh;
+        --leave: 12vh;
+      }
+
+      .scene::after {
+        --enter: 60vh;
+        --leave: -24vh;
+      }
+    }
+
+    .portrait-box img {
+      transform-origin: 50% 100%;
+      animation: approach linear both;
+      animation-timeline: --about;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .case .media-phones img {
       animation: drift linear both;
       animation-timeline: view();
     }
 
-    .media-phones img:nth-child(2) {
+    .case .media-phones img:nth-child(2) {
       --drift: 18%;
     }
 
-    .media-phones img:nth-child(3) {
+    .case .media-phones img:nth-child(3) {
       --drift: 9%;
     }
+  }
+}
+
+@keyframes plane {
+  entry 0% {
+    transform: translateY(var(--enter, 0vh));
+    animation-timing-function: cubic-bezier(0.5, 0.5, 0.9, 1);
+  }
+
+  entry 100% {
+    transform: none;
+  }
+
+  exit 0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.4);
+  }
+
+  exit 100% {
+    transform: translateY(var(--leave, 0vh));
+  }
+}
+
+@keyframes approach {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: scale(1.07);
   }
 }
 
@@ -1146,7 +1282,8 @@ html:not(.js) .case:target {
     align-self: end;
   }
 
-  .media {
+  .media,
+  .scene .media {
     grid-row: 2;
     grid-column: 5 / -1;
   }
@@ -1160,7 +1297,7 @@ html:not(.js) .case:target {
     align-self: start;
   }
 
-  .tone-2 .media {
+  .tone-2.scene .media {
     grid-column: 1 / span 8;
     margin-right: var(--s4);
   }
@@ -1169,13 +1306,44 @@ html:not(.js) .case:target {
     align-self: center;
   }
 
-  .tone-3 .media {
+  .tone-3.scene .media {
     grid-column: 5 / -1;
     margin-left: var(--s4);
   }
 
   .media-phones {
     gap: var(--s4);
+  }
+
+  .scene::before {
+    align-self: start;
+    margin: calc(-1 * var(--unit)) calc(-1 * var(--gutter)) 0 0;
+    clip-path: polygon(25% 0, 50% 0, 50% 33.4%, 75% 33.4%, 75% 0, 100% 0, 100% 100%, 50% 100%, 50% 66.7%, 0 66.7%, 0 33.4%, 25% 33.4%);
+  }
+
+  .tone-2.scene::before {
+    justify-self: start;
+    margin: calc(-1 * var(--unit)) 0 0 calc(-1 * var(--gutter));
+  }
+
+  .scene::after {
+    content: "";
+    z-index: -1;
+    grid-row: 2;
+    grid-column: 5 / -1;
+    align-self: end;
+    width: calc(var(--s8) * 3);
+    height: calc(var(--s8) * 2);
+    margin: 0 0 calc(-1 * var(--s6)) calc(-1 * var(--s3));
+    background: var(--black);
+    clip-path: polygon(0 0, 33.4% 0, 33.4% 50%, 100% 50%, 100% 100%, 33.4% 100%, 33.4% 50%, 0 50%);
+  }
+
+  .tone-2.scene::after {
+    grid-column: 1 / span 8;
+    justify-self: end;
+    margin-inline: 0;
+    clip-path: polygon(100% 0, 66.7% 0, 66.7% 50%, 0 50%, 0 100%, 66.7% 100%, 66.7% 50%, 100% 50%);
   }
 
   .about {
