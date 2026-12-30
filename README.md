@@ -6,5 +6,6 @@ Plain HTML, CSS and JavaScript. There is no build step: open `index.html`, or ru
 
 - `index.html`: the page. Search for "Placeholder", "Draft text", "goes here" and "to be added" to find text that still needs replacing.
 - `styles.css`: colours and type from the Figma file.
-- `tiles.js`: changes the hero tiles on scroll. It does nothing when the visitor asks for reduced motion.
+- `tiles.js`: changes the tiles over the portrait on scroll and clears the face at About. With reduced motion, the tiles stay still and change once, at About.
+- `cases.js`: opens each case study as a modal. Every case has its own address, such as `/#signing-together`.
 - `assets/`: portrait, favicon and self-hosted fonts (SIL Open Font License).
