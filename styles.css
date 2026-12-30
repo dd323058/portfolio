@@ -318,6 +318,7 @@ h2 {
 
 .card-head {
   display: grid;
+  align-content: start;
   gap: 0.75rem;
   padding: 1.25rem;
 }
@@ -360,6 +361,7 @@ h3 {
 img.card-image {
   width: 100%;
   height: auto;
+  aspect-ratio: auto;
   padding: 0;
 }
 
@@ -513,8 +515,21 @@ img.card-image {
     grid-column: 1 / -1;
   }
 
+  .cards li:first-child .card {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .cards li:first-child .card::before {
+    grid-column: 1 / -1;
+  }
+
   .cards li:first-child .card-image {
-    aspect-ratio: 16 / 7;
+    height: 100%;
+    aspect-ratio: auto;
+    background: #3a2c2a; /* the wood in the screen, so the whole image fits */
+    object-fit: contain;
   }
 
   .about .wrap {
