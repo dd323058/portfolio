@@ -19,10 +19,6 @@
   font-display: swap;
 }
 
-/* Colours come from the Figma variables, and each one has a job:
-   orange is for actions, always with black text or on black (white on orange fails contrast);
-   yellow, teal and blue each mark one case study, always with black text;
-   the tiles of the portrait mix all of them. */
 :root {
   --black: #000;
   --white: #fff;
@@ -35,8 +31,6 @@
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans: "Roboto", system-ui, sans-serif;
 
-  /* Space: the pixel is the unit. A portrait tile is 64px (--s8) and every gap, padding
-     and height is a part of it: a half, a quarter, an eighth. */
   --half: 0.25rem;
   --s1: 0.5rem;
   --s2: 1rem;
@@ -47,25 +41,21 @@
   --s12: 6rem;
   --line: 2px;
 
-  /* Motion: three durations, one curve. */
-  --quick: 120ms; /* hover and press */
-  --move: 240ms; /* something changes place */
-  --open: 600ms; /* a project becomes a case study */
+  --quick: 120ms;
+  --move: 240ms;
+  --open: 600ms;
   --ease: cubic-bezier(0.3, 0, 0.2, 1);
 
-  /* States */
   --hover: var(--black);
   --hover-ink: var(--white);
   --press: #333;
 
-  /* Type: five sizes and two weights (400 and 600). JetBrains Mono for titles, leads
-     and labels, Roboto for reading. Each step is 1.2 times the last, 1.25 on desktop. */
   --small: 0.875rem;
   --body: 1rem;
   --title: 1.2rem;
   --section: 1.44rem;
   --display: clamp(1.728rem, 8.8vw, 2.074rem);
-  --poster: calc(0.75rem + 10.5vw); /* giant titles, one per screen */
+  --poster: calc(0.75rem + 10.5vw);
   --tight: 1.2;
   --loose: 1.5;
 
@@ -158,7 +148,6 @@ a {
   color: inherit;
 }
 
-/* Black line plus white ring, so focus shows on every background. */
 :focus-visible {
   outline: 3px solid var(--black);
   outline-offset: 2px;
@@ -191,7 +180,6 @@ main:focus {
   transform: translateY(-200%);
 }
 
-/* Header: two solid blocks at the corners, so the portrait and the work fill the screen. */
 .site-header {
   position: fixed;
   z-index: 10;
@@ -234,7 +222,6 @@ main:focus {
   padding-inline: var(--half);
 }
 
-/* The square of the Figma menu. nav.js moves it to the section on screen. */
 .marker {
   position: absolute;
   top: 0;
@@ -262,7 +249,6 @@ main:focus {
   font-size: var(--small);
 }
 
-/* Buttons */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -289,7 +275,6 @@ main:focus {
   background: var(--white);
 }
 
-/* States: the same for buttons and menu links. Colours flip on black sections. */
 .btn,
 .bar a,
 .site-footer a {
@@ -337,8 +322,6 @@ main:focus {
   white-space: nowrap;
 }
 
-/* Stage: one screen stays pinned (.pin) and the sections scroll over it.
-   wall.js draws the pixels on it. "clip" hides overflow without breaking sticky. */
 .stage {
   position: relative;
   overflow: hidden;
@@ -361,7 +344,6 @@ main:focus {
   left: 0;
 }
 
-/* The photo is 1152 by 960. Its face starts 33% and ends 70% of the way across. */
 .portrait-box {
   --photo: min(92vh, 170vw);
   position: absolute;
@@ -381,7 +363,6 @@ main:focus {
   height: 100%;
 }
 
-/* Tiles for visitors without JavaScript. */
 .js .portrait-box svg {
   display: none;
 }
@@ -400,7 +381,6 @@ main:focus {
   pointer-events: auto;
 }
 
-/* Hero: the giant letters are on the wall, the real text is in this block. */
 .hero {
   display: flex;
   align-items: flex-end;
@@ -409,26 +389,72 @@ main:focus {
 }
 
 .intro {
-  display: grid;
-  gap: var(--s2);
-  justify-items: start;
   width: 100%;
-  padding: var(--s2) var(--gutter) var(--s3);
   background: var(--white);
+}
+
+.js .intro h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.intro h1 {
+  padding: var(--s2) var(--gutter) 0;
+}
+
+.statement {
+  padding: var(--s3) var(--gutter);
+  font: 600 var(--section) / var(--tight) var(--mono);
+  text-wrap: balance;
+}
+
+.hero-link {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--s8);
+  padding: var(--s2) var(--gutter);
+  background: var(--orange);
+  color: var(--black);
+  font: 600 var(--title) / var(--tight) var(--mono);
+  text-decoration: none;
+  transition: background-color var(--quick), color var(--quick);
+}
+
+.hero-link::after {
+  content: "";
+  flex: none;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  background: currentcolor;
+  clip-path: polygon(42.86% 0, 57.14% 0, 57.14% 57.14%, 71.43% 57.14%, 71.43% 42.86%, 100% 42.86%, 100% 57.14%, 85.71% 57.14%, 85.71% 71.43%, 71.43% 71.43%, 71.43% 85.71%, 57.14% 85.71%, 57.14% 100%, 42.86% 100%, 42.86% 85.71%, 28.57% 85.71%, 28.57% 71.43%, 14.29% 71.43%, 14.29% 57.14%, 0 57.14%, 0 42.86%, 28.57% 42.86%, 28.57% 57.14%, 42.86% 57.14%);
+}
+
+.hero-link:focus-visible {
+  outline-offset: calc(-1 * var(--s1));
+}
+
+@media (hover: hover) {
+  .hero-link:hover {
+    background: var(--hover);
+    color: var(--hover-ink);
+  }
 }
 
 h1 {
   font-size: var(--section);
 }
 
-/* One style for every opening line: hero, scenes, About, contact and case studies. */
 .lead {
   max-width: 48ch;
   font: 400 var(--title) / var(--loose) var(--mono);
 }
 
-/* Projects: each one is a full-screen scene in its own colour. The empty space before
-   a scene is its title card, when the wall spells the project over the face. */
 .scene {
   display: grid;
   gap: var(--s4);
@@ -475,10 +501,9 @@ html:not(.js) .scene {
   font: 400 var(--body) / var(--loose) var(--mono);
 }
 
-/* Topics are not filters, so they are plain text with a slash between them. */
 .tags li:not(:last-child)::after {
   content: "/";
-  content: "/" / ""; /* keeps the slash out of screen readers */
+  content: "/" / "";
   margin-left: var(--s1);
 }
 
@@ -487,7 +512,6 @@ html:not(.js) .scene {
   height: auto;
 }
 
-/* A tablet: dark frame, thin metal edge and a camera on the long side. */
 .media-tablet {
   --frame: clamp(0.625rem, 1.5vw, 1.375rem);
   --corner: clamp(1.125rem, 2.9vw, 2.75rem);
@@ -515,7 +539,6 @@ html:not(.js) .scene {
   border-radius: calc(var(--corner) - var(--frame));
 }
 
-/* Three phones at different heights. */
 .media-phones {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -531,8 +554,6 @@ html:not(.js) .scene {
   margin-top: 8%;
 }
 
-/* About: the face shows alone first, then the text arrives as two solid blocks,
-   like large pixels: the title, and a narrower one for reading. */
 .about {
   margin-top: 120vh;
   padding-top: 88vh;
@@ -581,7 +602,6 @@ html:not(.js) .scene {
   width: 100%;
 }
 
-/* The phones drift at different speeds. No script, and only where the browser supports it. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .media-phones img {
@@ -609,7 +629,6 @@ html:not(.js) .scene {
   }
 }
 
-/* Case study modals */
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -630,10 +649,9 @@ html:has(dialog[open]) {
 }
 
 .case::backdrop {
-  background: none; /* the page stays as it was while the pixels arrive */
+  background: none;
 }
 
-/* cases.js draws the pixels that turn a project into its case study. */
 .pixels {
   position: fixed;
   inset: 0;
@@ -650,6 +668,7 @@ html:has(dialog[open]) {
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
+  .hero-link,
   .bar a,
   .site-footer a,
   .marker {
@@ -664,7 +683,6 @@ html:not(.js) .case:target {
   inset: 0;
 }
 
-/* The cover comes first in the page, so the title is read first, but the bar stays on top. */
 .case-page {
   --tile: var(--s4);
   display: grid;
@@ -725,7 +743,6 @@ html:not(.js) .case:target {
   display: block;
 }
 
-/* Focus lands on the title only to announce the dialog. */
 .case-cover h2:focus {
   outline: none;
   box-shadow: none;
@@ -761,8 +778,6 @@ html:not(.js) .case:target {
   grid-template-columns: 1fr 1fr;
 }
 
-/* The colour of a case falls apart into tiles where its text begins, and the colour of
-   the next one builds up where the text ends. */
 .case-cover::after,
 .case-next::before {
   content: "";
@@ -822,7 +837,6 @@ html:not(.js) .case:target {
   justify-self: start;
 }
 
-/* Pictures and diagrams run the full width of the screen. */
 .case-text figure {
   display: grid;
   gap: var(--s4);
@@ -841,7 +855,7 @@ html:not(.js) .case:target {
 .case-text .dark {
   gap: var(--s1);
   padding: 0 0 var(--s3);
-  background: #1e3036; /* the background of the picture */
+  background: #1e3036;
   color: var(--white);
 }
 
@@ -858,7 +872,6 @@ html:not(.js) .case:target {
   font: 400 var(--body) / var(--loose) var(--mono);
 }
 
-/* A diagram is an ordered list, so it reads in order without the drawing. */
 .diagram {
   background: var(--black);
   color: var(--white);
@@ -886,7 +899,6 @@ html:not(.js) .case:target {
   font: 600 var(--title) / var(--tight) var(--mono);
 }
 
-/* The line to the next step. */
 .diagram li:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -897,7 +909,6 @@ html:not(.js) .case:target {
   background: var(--white);
 }
 
-/* Numbers drawn as tiles: one tile for each person or point. */
 .numbers {
   background: var(--case);
 }
@@ -924,7 +935,6 @@ html:not(.js) .case:target {
   font: 800 var(--display) / var(--tight) var(--mono);
 }
 
-/* Room for pictures that are still to come. */
 .slots {
   display: grid;
   gap: var(--s2);
@@ -945,7 +955,6 @@ html:not(.js) .case:target {
   gap: var(--s4);
 }
 
-/* The first decision fills the width, on the colour of the case. */
 .feature {
   display: grid;
   gap: var(--s4);
@@ -1005,7 +1014,6 @@ html:not(.js) .case:target {
   }
 }
 
-/* Contact and footer */
 .contact,
 .site-footer {
   --hover: var(--white);
@@ -1109,21 +1117,20 @@ html:not(.js) .case:target {
     padding-inline: var(--s8);
   }
 
-  /* A caption strip under the poster. */
-  .intro {
+  .js .intro {
+    display: grid;
     grid-template-columns: 1fr auto;
-    gap: var(--s1) var(--s6);
-    align-items: center;
-    padding: var(--s3) var(--gutter);
   }
 
-  .intro .lead {
-    max-width: none;
+  .statement {
+    padding-block: var(--s4);
+    font-size: max(var(--title), min(var(--display), 2.6vw, 4.2vh));
   }
 
-  .intro .actions {
-    grid-row: 1 / span 2;
-    grid-column: 2;
+  .hero-link {
+    gap: var(--s6);
+    padding-inline: var(--s4);
+    font-size: var(--section);
   }
 
   h1 {
@@ -1139,7 +1146,6 @@ html:not(.js) .case:target {
     grid-column: 1 / -1;
   }
 
-  /* Signing Together: text low on the left, tablet off the right edge. */
   .scene-text {
     grid-row: 2;
     grid-column: 1 / span 4;
@@ -1151,7 +1157,6 @@ html:not(.js) .case:target {
     grid-column: 5 / -1;
   }
 
-  /* The Lost Traveller: phones first, text on the right, title pushed right. */
   .tone-2.scene h3 {
     text-align: right;
   }
@@ -1166,7 +1171,6 @@ html:not(.js) .case:target {
     margin-right: var(--s4);
   }
 
-  /* Soton City Art Gallery: narrow phones in the middle of a wide space. */
   .tone-3 .scene-text {
     align-self: center;
   }
@@ -1185,7 +1189,6 @@ html:not(.js) .case:target {
     padding-top: 0;
   }
 
-  /* As tall as the screen, and always narrower than the space beside the face. */
   .about-card {
     display: grid;
     grid-template-rows: 1fr auto;
@@ -1214,7 +1217,6 @@ html:not(.js) .case:target {
     padding-block: var(--s12);
   }
 
-  /* Case study: title across the top, facts low on the left, screens on the right. */
   .case-page {
     --gutter: var(--s8);
     --tile: var(--s8);
@@ -1334,7 +1336,6 @@ html:not(.js) .case:target {
     grid-column: 1 / -1;
   }
 
-  /* Reading text grows with the space around it. */
   .case-text section:not(.decisions) p,
   .case-text section:not(.decisions) li,
   .feature p {
@@ -1351,7 +1352,6 @@ html:not(.js) .case:target {
   }
 }
 
-/* Windows high contrast mode */
 @media (forced-colors: active) {
   .about-card,
   .case {

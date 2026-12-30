@@ -1,15 +1,12 @@
-// Opens each case study as a modal dialog at its own address (/#signing-together).
-// The browser's Back button closes it, and a direct link opens it.
-// Opened from a scene, its screens break into pixels that rebuild as the dialog.
 (() => {
   const cases = [...document.querySelectorAll('dialog.case')];
   if (!cases.length || !cases[0].showModal) {
-    document.documentElement.classList.remove('js'); // fall back to :target
+    document.documentElement.classList.remove('js');
     return;
   }
 
   const pageTitle = document.title;
-  let openedHere = false; // true when Back returns to this page without a case
+  let openedHere = false;
 
   const current = () => cases.find((el) => el.open);
   const triggerFor = (id) => document.querySelector(`.scene a[href="#${id}"]`);
@@ -18,13 +15,10 @@
   const pixels = document.createElement('canvas');
   pixels.className = 'pixels';
   pixels.setAttribute('aria-hidden', 'true');
-  pixels.popover = 'manual'; // puts it above the open dialog
+  pixels.popover = 'manual';
   document.body.append(pixels);
   let stop = () => {};
 
-  // The dialog is open and usable from the first frame. Only its picture arrives tile by tile:
-  // each tile shows a flat colour once, then the part of the dialog behind it.
-  // From one case to the next, the new colour covers the screen first (solid).
   const buildFrom = (from, dialog, solid) => {
     stop();
     if (still.matches || !pixels.showPopover) return;
@@ -115,7 +109,6 @@
       history.back();
       return;
     }
-    // Arrived by direct link: there is no earlier entry on this page to go back to.
     history.replaceState(null, '', '#projects');
     sync();
     triggerFor(open.id).scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -129,7 +122,6 @@
       event.preventDefault();
       close();
     } else if (link.matches('[data-next]')) {
-      // Replace, so Back still leaves the case studies in one step.
       event.preventDefault();
       history.replaceState(null, '', link.hash);
       sync();

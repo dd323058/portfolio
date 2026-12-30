@@ -1,7 +1,3 @@
-// The pixels. One screen stays pinned while the page scrolls, and a wall of square tiles over it
-// goes through a list of states: letters over the face, then the flat colour of a project, then
-// letters again, and at About nothing in front and the full pattern behind the portrait.
-// Every state is a pure function of the scroll position, so it works in both directions.
 (() => {
   const pin = document.querySelector('.pin');
   const wall = pin.querySelector('.wall');
@@ -14,19 +10,17 @@
   const front = wall.getContext('2d');
   const behind = back.getContext('2d');
 
-  const MIN_GAP = 400; // ms between changes of one tile: under 3 flashes a second
+  const MIN_GAP = 400;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const colour = { o: '#ff7236', y: '#ffe455', t: '#01aca4', b: '#94c4f4', w: '#fff', k: '#000' };
   const tones = scenes.map((el) => getComputedStyle(el).getPropertyValue('--case').trim());
 
-  // A steady pseudo-random number from 0 to 1 for each tile.
   const noise = (c, r, seed = 0) => {
     const n = Math.sin(c * 127.1 + r * 311.7 + seed * 74.7) * 43758.5453;
     return n - Math.floor(n);
   };
   const pick = (list, n) => list[Math.floor(n * list.length)];
 
-  // A tile is a two-part string: pattern or colour, then an optional letter.
   const paint = (ctx, cell, tile) => {
     const { x, y, w, h } = cell;
     ctx.clearRect(x, y, w, h);
@@ -66,10 +60,9 @@
   let view = 1;
   let cells = [];
   let pattern = [];
-  let steps = []; // scroll range of each change: from state i to state i + 1
+  let steps = [];
   const born = performance.now();
 
-  // Letters over the face. The eyes are always under a letter or a pattern tile.
   const spell = (words, face, cols, unit, limit, palette, seed) => {
     const eyeTop = Math.floor(face.eyes.top / unit);
     const eyeBottom = Math.floor((face.eyes.bottom - 1) / unit);
@@ -111,7 +104,6 @@
     });
     const face = { ...at(0.32, 0.72, 0.12, 0.73), eyes: at(0.35, 0.69, 0.335, 0.465) };
 
-    // One tile size for the whole screen: 9 across on a phone, about 7 down on a desktop.
     const cols = Math.max(9, Math.round((width / height) * 7));
     const unit = width / cols;
     const rows = Math.ceil(height / unit);
@@ -127,7 +119,6 @@
     });
     states.push(() => '');
 
-    // Where each change starts and ends, in pixels of scroll.
     const y0 = stage.getBoundingClientRect().top + window.scrollY;
     const topOf = (el) => el.getBoundingClientRect().top + window.scrollY - y0;
     steps = [];
@@ -159,13 +150,11 @@
       }
     }
 
-    // The About pattern from the Figma file, on the grid of the photo, to every edge.
     const lines = pin.dataset.rows.split(' ');
     const base = lines.map((line) => (line[0] === '.' ? 'c' : line[0]));
     const dot = photo.width / 18;
     size(back, width, height, ratio);
     const spot = (from, i) => Math.round((from + i * dot) * ratio);
-    // The checks are one full tile each: finer ones compete with the face.
     const calm = (type, c, r) => (type === 'c' || type === 'd' ? ((c + r) % 2 ? 'k' : 'w') : type);
     pattern = [];
     for (let r = -Math.ceil(top / dot); r < 15; r++) {
@@ -197,7 +186,6 @@
     const now = performance.now();
     let waiting = false;
 
-    // Which change is happening, and how far along it is.
     let state = 0;
     let part = 0;
     steps.forEach(([from, to], i) => {
@@ -213,7 +201,6 @@
         return;
       }
       paint(ctx, cell, tile);
-      // The first picture does not count as a change.
       if (cell.changedAt > 0 || cell.tile) cell.changedAt = now;
       else cell.changedAt = 1;
       cell.tile = tile;
@@ -229,12 +216,10 @@
         if (mine >= 1 || part >= 1) tile = to;
         else if (mine > 0 && !reduced.matches) tile = to || from ? cell.between : '';
       }
-      // On arrival the letters start as patterns and turn over one by one.
       if (tile.includes('|') && age < 500 + cell.delay * 900) {
         tile = cell.between;
         waiting = true;
       }
-      // The tile under the pointer turns over. It still covers what is behind it.
       if (cell === pointer && tile.includes('|')) tile = cell.between;
       set(front, cell, tile);
     }
@@ -265,7 +250,6 @@
     request();
   }, { passive: true });
   reduced.addEventListener('change', request);
-  // Images and fonts change where the sections are, so measure again when the stage changes size.
   new ResizeObserver(layout).observe(stage);
   window.addEventListener('resize', layout);
   document.fonts?.load('800 40px "JetBrains Mono"').then(layout);

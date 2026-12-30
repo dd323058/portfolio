@@ -22,7 +22,6 @@
 <body>
   <a class="skip" href="#main">Skip to main content</a>
 
-  <!-- Tile shapes from the Figma "TileColour" component. Reused by the hero and About. -->
   <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
     <defs>
       <rect id="tile-o" width="64" height="64" fill="#ff7236"/>
@@ -53,7 +52,6 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- .pin stays on screen while these sections scroll over it. wall.js draws its pixels. -->
     <div class="stage" id="top">
       <div class="pin" data-rows="oooooo.......ooooo yyyyyy.......yyyyy ttttt........ttttt ccccc........ccccc ccccc........ccccc ccccc........ccccc bbbbb........bbbbb .cccc........cckcc ccccc........cckcc ccccck.......ckdcc ccccck......cccccc ccccc........ccccc ccc...........cccc c...............cc ..................">
         <canvas class="backdrop" aria-hidden="true"></canvas>
@@ -99,15 +97,11 @@
         <canvas class="wall" aria-hidden="true"></canvas>
       </div>
 
-      <!-- data-words: what the giant tiles spell over the face, one word per row. -->
       <section class="hero" aria-labelledby="hero-title" data-words="DAN CARDOSO PRODUCT DESIGNER">
         <div class="intro">
           <h1 id="hero-title">Dan&nbsp;Cardoso, <span class="nowrap">Product Designer</span></h1>
-          <p class="lead">I research what moves people, then design what inspires them to act.</p>
-          <p class="actions">
-            <a class="btn" href="#projects">See projects</a>
-            <a class="btn btn-quiet" href="#contact">Contact me</a>
-          </p>
+          <p class="statement">I research what moves people, then design what inspires them to act.</p>
+          <a class="hero-link" href="#projects">See projects</a>
         </div>
       </section>
 
@@ -179,7 +173,6 @@
               <div><dt>Studies</dt><dd>MA UX Design, Falmouth University</dd></div>
               <div><dt>Looking for</dt><dd>A Product Designer role</dd></div>
             </dl>
-            <!-- When the PDF is ready, replace the span with: <a class="btn" href="assets/resume.pdf">Resume (PDF)</a> -->
             <p class="actions"><span class="pending">Resume: PDF to be added</span></p>
           </div>
         </div>
@@ -192,7 +185,6 @@
         <p class="lead">Looking for a Product Designer? Message me.</p>
         <p class="actions">
           <a class="btn" href="https://www.linkedin.com/in/danilohcesar/">Message me on LinkedIn</a>
-          <!-- When the address is confirmed, replace the span with: <a class="btn btn-quiet" href="mailto:…">…</a> -->
           <span class="pending">Email: address to be added</span>
         </p>
       </div>
@@ -206,7 +198,6 @@
     </div>
   </footer>
 
-  <!-- Case studies. Each has its own address, such as /#signing-together. Without JavaScript they open through :target. -->
   <dialog class="case tone-1" id="signing-together" aria-labelledby="case-1">
     <div class="case-page">
       <header class="case-cover">
