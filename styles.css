@@ -911,6 +911,10 @@ html:not(.js) .case:target {
   margin: 0;
 }
 
+.facts dd + dd {
+  margin-top: var(--s1);
+}
+
 .case .media-phones {
   grid-template-columns: 1fr 1fr;
 }
