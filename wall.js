@@ -109,7 +109,7 @@
       top: top + photo.height * y0,
       bottom: top + photo.height * y1,
     });
-    const face = { ...at(0.33, 0.7, 0.13, 0.66), eyes: at(0.38, 0.68, 0.34, 0.46) };
+    const face = { ...at(0.32, 0.72, 0.12, 0.73), eyes: at(0.35, 0.69, 0.335, 0.465) };
 
     // One tile size for the whole screen: 9 across on a phone, about 7 down on a desktop.
     const cols = Math.max(9, Math.round((width / height) * 7));

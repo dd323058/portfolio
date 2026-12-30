@@ -24,10 +24,10 @@
 
   // The dialog is open and usable from the first frame. Only its picture arrives tile by tile:
   // each tile shows a flat colour once, then the part of the dialog behind it.
-  const buildFrom = (media, dialog) => {
+  // From one case to the next, the new colour covers the screen first (solid).
+  const buildFrom = (from, dialog, solid) => {
     stop();
     if (still.matches || !pixels.showPopover) return;
-    const from = media.getBoundingClientRect();
     const to = dialog.getBoundingClientRect();
     const style = getComputedStyle(dialog);
     const tone = style.getPropertyValue('--case').trim();
@@ -74,8 +74,8 @@
       for (const { x, y, start, end, fill } of tiles) {
         if (progress >= end) {
           shape += `M${x - to.left} ${y - to.top}h${size + 0.5}v${size + 0.5}h${-size - 0.5}z`;
-        } else if (progress >= start) {
-          ctx.fillStyle = fill;
+        } else if (solid || progress >= start) {
+          ctx.fillStyle = progress >= start ? fill : tone;
           ctx.fillRect(x, y, size + 0.5, Math.min(size + 0.5, to.bottom - y));
         }
       }
@@ -91,14 +91,16 @@
     if (open === wanted) return;
 
     stop();
+    const next = open?.querySelector('[data-next]').getBoundingClientRect();
     if (open) open.close();
     if (wanted) {
       wanted.showModal();
       wanted.scrollTop = 0;
       const heading = wanted.querySelector('h2');
       heading.focus({ preventScroll: true });
-      document.title = `${heading.textContent}, ${pageTitle}`;
-      if (!open && openedHere) buildFrom(triggerFor(wanted.id).closest('.scene').querySelector('.media'), wanted);
+      document.title = `${heading.textContent.trim()}, ${pageTitle}`;
+      if (open) buildFrom(next, wanted, true);
+      else if (openedHere) buildFrom(triggerFor(wanted.id).closest('.scene').querySelector('.media').getBoundingClientRect(), wanted);
     } else {
       openedHere = false;
       document.title = pageTitle;
@@ -140,13 +142,6 @@
     el.addEventListener('cancel', (event) => {
       event.preventDefault();
       close();
-    });
-    // The dialog itself is only clicked outside its content, on the backdrop.
-    el.addEventListener('click', (event) => {
-      if (event.target !== el) return;
-      const box = el.getBoundingClientRect();
-      const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-      if (!inside) close();
     });
   }
 
