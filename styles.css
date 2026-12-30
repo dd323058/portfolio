@@ -320,36 +320,6 @@ h1 {
   background: var(--white);
 }
 
-/* The tile strip sits above the card content and never over it. */
-.card::before {
-  content: "";
-  display: block;
-  height: 1rem;
-  background: linear-gradient(
-    90deg,
-    var(--strip) 0 40%,
-    var(--black) 40% 55%,
-    var(--white) 55% 65%,
-    var(--black) 65% 75%,
-    var(--strip-2) 75% 100%
-  );
-}
-
-.cards li:nth-child(1) .card {
-  --strip: var(--orange);
-  --strip-2: var(--blue);
-}
-
-.cards li:nth-child(2) .card {
-  --strip: var(--teal);
-  --strip-2: var(--yellow);
-}
-
-.cards li:nth-child(3) .card {
-  --strip: var(--yellow);
-  --strip-2: var(--teal);
-}
-
 .card img {
   width: 100%;
   height: auto;
@@ -376,13 +346,15 @@ h1 {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0 0.75rem;
+  font: 400 0.875rem/1.5 var(--mono);
 }
 
-.tags li {
-  padding: 0.125rem 0.5rem;
-  border: 1px solid var(--black);
-  font: 400 0.875rem/1.5 var(--mono);
+/* Topics are not filters, so they are plain text with a slash between them. */
+.tags li:not(:last-child)::after {
+  content: "/";
+  content: "/" / ""; /* keeps the slash out of screen readers */
+  margin-left: 0.75rem;
 }
 
 /* About: the empty space first shows the portrait with the face clear. */
