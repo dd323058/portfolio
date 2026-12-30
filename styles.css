@@ -66,7 +66,6 @@
   --section: 1.44rem;
   --display: clamp(1.728rem, 8.8vw, 2.074rem);
   --poster: calc(0.75rem + 10.5vw); /* giant titles, one per screen */
-  --headline: clamp(1.728rem, 1rem + 2.8vw, 4rem); /* case study headings */
   --tight: 1.2;
   --loose: 1.5;
 
@@ -759,7 +758,7 @@ html:not(.js) .case:target {
 }
 
 .case-text h3 {
-  font-size: var(--headline);
+  font-size: var(--section);
   font-weight: 800;
   letter-spacing: -0.03em;
 }
@@ -826,7 +825,7 @@ html:not(.js) .case:target {
 
 .feature strong {
   margin-bottom: var(--s2);
-  font-size: var(--headline);
+  font-size: var(--display);
   font-weight: 800;
   letter-spacing: -0.03em;
 }
@@ -1099,7 +1098,7 @@ html:not(.js) .case:target {
   }
 
   .case-text {
-    gap: var(--s12);
+    gap: var(--s8);
     padding-block: calc(var(--tile) * 4 + var(--s8));
   }
 

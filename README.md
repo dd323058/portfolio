@@ -17,6 +17,6 @@ The variables at the top of `styles.css` hold every rule:
 
 - **Space:** the pixel is the unit. Gaps, padding and heights come from one scale (4, 8, 16, 24, 32, 48, 64, 96).
 - **Colour:** orange is only for actions. Yellow, teal and blue each mark one case study, on its full-screen scene and its modal. The portrait tiles mix all of them.
-- **Type:** five sizes and two weights for reading, plus two large sizes at weight 800: giant titles, and headings in the case studies.
+- **Type:** five sizes and two weights for reading, plus one giant size for titles. Titles and case study headings use weight 800.
 - **Motion:** three durations (120, 240 and 600ms) and one curve. All of it is off with reduced motion.
 - **States:** hover, press and focus look the same on buttons and menu links.
