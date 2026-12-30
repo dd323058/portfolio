@@ -15,8 +15,8 @@ Plain HTML, CSS and JavaScript. There is no build step: open `index.html`, or ru
 
 The variables at the top of `styles.css` hold every rule:
 
-- **Space:** the pixel is the unit. A portrait tile is 64px, and gaps, padding and heights are parts of it (4, 8, 16, 24, 32, 48, 64, 96).
-- **Colour:** orange is only for actions. Yellow, teal and blue each mark one case study, on its card and its modal. The portrait tiles mix all of them.
+- **Space:** the pixel is the unit. Gaps, padding and heights come from one scale (4, 8, 16, 24, 32, 48, 64, 96).
+- **Colour:** orange is only for actions. Yellow, teal and blue each mark one case study, on its full-screen scene and its modal. The portrait tiles mix all of them.
 - **Type:** five sizes and two weights for reading, plus one giant size at weight 800 for titles.
 - **Motion:** three durations (120, 240 and 600ms) and one curve. All of it is off with reduced motion.
-- **States:** hover, press and focus look the same on buttons, menu links and cards.
+- **States:** hover, press and focus look the same on buttons and menu links.

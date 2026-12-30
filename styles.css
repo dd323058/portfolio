@@ -50,7 +50,7 @@
   /* Motion: three durations, one curve. */
   --quick: 120ms; /* hover and press */
   --move: 240ms; /* something changes place */
-  --open: 600ms; /* a card becomes a case study */
+  --open: 600ms; /* a project becomes a case study */
   --ease: cubic-bezier(0.3, 0, 0.2, 1);
 
   /* States */
@@ -289,7 +289,7 @@ main:focus {
   background: var(--white);
 }
 
-/* States: the same for buttons, menu links and cards. Colours flip on black sections. */
+/* States: the same for buttons and menu links. Colours flip on black sections. */
 .btn,
 .bar a,
 .site-footer a {
@@ -304,10 +304,6 @@ main:focus {
   .site-footer a:hover {
     background: var(--hover);
     color: var(--hover-ink);
-  }
-
-  .card:hover {
-    outline: var(--line) solid var(--black);
   }
 }
 
@@ -594,7 +590,7 @@ html:has(dialog[open]) {
   background: rgb(0 0 0 / 0.75);
 }
 
-/* cases.js draws the pixels that turn a card into its case study. */
+/* cases.js draws the pixels that turn a project into its case study. */
 .pixels {
   position: fixed;
   inset: 0;
@@ -779,10 +775,6 @@ html:not(.js) .case:target {
     font-size: var(--body);
   }
 
-  .card-body {
-    padding: var(--s3);
-  }
-
   .projects h2 {
     padding-left: var(--s3);
   }
@@ -934,7 +926,6 @@ html:not(.js) .case:target {
 
 /* Windows high contrast mode */
 @media (forced-colors: active) {
-  .card,
   .about-card,
   .case {
     border: var(--line) solid;
