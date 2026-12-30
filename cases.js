@@ -1,6 +1,6 @@
 // Opens each case study as a modal dialog at its own address (/#signing-together).
 // The browser's Back button closes it, and a direct link opens it.
-// Opened from a card, the card breaks into pixels that rebuild as the dialog.
+// Opened from a scene, its screens break into pixels that rebuild as the dialog.
 (() => {
   const cases = [...document.querySelectorAll('dialog.case')];
   if (!cases.length || !cases[0].showModal) {
@@ -12,7 +12,7 @@
   let openedHere = false; // true when Back returns to this page without a case
 
   const current = () => cases.find((el) => el.open);
-  const triggerFor = (id) => document.querySelector(`.card a[href="#${id}"]`);
+  const triggerFor = (id) => document.querySelector(`.scene a[href="#${id}"]`);
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pixels = document.createElement('canvas');
@@ -24,10 +24,10 @@
 
   // The dialog is open and usable from the first frame. Only its picture arrives tile by tile:
   // each tile shows a flat colour once, then the part of the dialog behind it.
-  const buildFrom = (card, dialog) => {
+  const buildFrom = (media, dialog) => {
     stop();
     if (still.matches || !pixels.showPopover) return;
-    const from = card.getBoundingClientRect();
+    const from = media.getBoundingClientRect();
     const to = dialog.getBoundingClientRect();
     const style = getComputedStyle(dialog);
     const tone = style.getPropertyValue('--case').trim();
@@ -98,7 +98,7 @@
       const heading = wanted.querySelector('h2');
       heading.focus({ preventScroll: true });
       document.title = `${heading.textContent}, ${pageTitle}`;
-      if (!open && openedHere) buildFrom(triggerFor(wanted.id).closest('.card'), wanted);
+      if (!open && openedHere) buildFrom(triggerFor(wanted.id).closest('.scene').querySelector('.media'), wanted);
     } else {
       openedHere = false;
       document.title = pageTitle;
@@ -131,7 +131,7 @@
       event.preventDefault();
       history.replaceState(null, '', link.hash);
       sync();
-    } else if (link.closest('.card')) {
+    } else if (link.closest('.scene')) {
       openedHere = true;
     }
   });

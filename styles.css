@@ -65,6 +65,7 @@
   --title: 1.2rem;
   --section: 1.44rem;
   --display: clamp(1.728rem, 8.8vw, 2.074rem);
+  --poster: calc(0.75rem + 10.5vw); /* giant titles, one per screen */
   --tight: 1.2;
   --loose: 1.5;
 
@@ -190,27 +191,36 @@ main:focus {
   transform: translateY(-200%);
 }
 
-/* Header */
+/* Header: two solid blocks at the corners, so the portrait and the work fill the screen. */
 .site-header {
-  position: sticky;
+  position: fixed;
   z-index: 10;
-  top: 0;
-  background: var(--black);
+  inset: 0 0 auto;
+  pointer-events: none;
 }
 
 .bar {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  column-gap: var(--s1);
-  max-width: 64rem;
-  min-height: var(--bar);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  background: var(--white);
   font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.brand,
+.bar nav {
+  background: var(--white);
+  pointer-events: auto;
+}
+
+.brand {
+  padding-inline: var(--s2);
+}
+
+.bar nav {
+  padding-inline: var(--s1);
 }
 
 .bar a {
@@ -331,13 +341,53 @@ main:focus {
   white-space: nowrap;
 }
 
-/* Stage: the portrait is sticky and the sections scroll past it.
-   "clip" hides the overflow without breaking position: sticky. */
+/* Stage: one screen stays pinned (.pin) and the sections scroll over it.
+   wall.js draws the pixels on it. "clip" hides overflow without breaking sticky. */
 .stage {
   position: relative;
   overflow: hidden;
   overflow: clip;
-  padding-inline: var(--gutter);
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+  overflow: hidden;
+}
+
+.pin canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* The photo is 1152 by 960. Its face starts 33% and ends 70% of the way across. */
+.portrait-box {
+  --photo: min(92vh, 170vw);
+  position: absolute;
+  bottom: 0;
+  left: var(--face, 50%);
+  height: var(--photo);
+  aspect-ratio: 1152 / 960;
+  transform: translateX(-52%);
+}
+
+.portrait-box img,
+.portrait-box svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tiles for visitors without JavaScript. */
+.js .portrait-box svg {
+  display: none;
 }
 
 .hero,
@@ -345,140 +395,88 @@ main:focus {
 .about {
   position: relative;
   z-index: 1;
+  pointer-events: none;
 }
 
-/* Photo and tiles share the 18 by 15 grid of the Figma file. */
-.portrait {
-  --height: calc((100vw + 4rem) * 960 / 1152);
-  position: sticky;
-  top: max(var(--bar), calc(100lvh - var(--height))); /* rests on the bottom edge */
-  margin: var(--s3) calc(-2rem - var(--gutter)) 0;
+.hero > *,
+.scene > *,
+.about > * {
+  pointer-events: auto;
 }
 
-/* Pattern behind the portrait at About. tiles.js sets its size and place. */
-.backdrop {
-  position: absolute;
-}
-
-.portrait-box {
-  position: relative;
-  aspect-ratio: 1152 / 960;
-}
-
-.portrait-box img,
-.portrait-box svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* Hero */
+/* Hero: the giant letters are on the wall, the real text is in this block. */
 .hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.intro {
   display: grid;
-  gap: var(--s3);
+  gap: var(--s2);
   justify-items: start;
-  padding-top: var(--s4);
+  width: 100%;
+  padding: var(--s2) var(--gutter) var(--s3);
+  background: var(--white);
 }
 
 h1 {
-  font-size: var(--display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-size: var(--section);
 }
 
-.role {
-  display: block;
-  font-weight: 600;
-}
-
-/* One style for every opening line: hero, About, contact and case studies. */
+/* One style for every opening line: hero, scenes, About, contact and case studies. */
 .lead {
   max-width: 48ch;
   font: 400 var(--title) / var(--loose) var(--mono);
 }
 
-/* Projects: the gaps between cards let the portrait show through. */
+/* Projects: each one is a full-screen scene in its own colour. The empty space before
+   a scene is its title card, when the wall spells the project over the face. */
+.scene {
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+  margin-top: 180vh;
+  padding: var(--s12) var(--gutter) 20vh;
+}
+
+.projects .scene:first-of-type {
+  margin-top: 0;
+}
+
 .projects {
-  padding-top: 40svh;
-  pointer-events: none;
+  margin-top: 150vh;
 }
 
-.projects > * {
-  pointer-events: auto;
-}
-
-.projects h2 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 4rem;
-  padding-left: var(--s2);
-  background: var(--white);
-}
-
-/* The checker tile beside the title in the Figma file. */
-.projects h2::after {
-  content: "";
-  width: 4rem;
-  height: 4rem;
-  background: repeating-conic-gradient(var(--black) 0 25%, var(--white) 0 50%) 0 0 / 2rem 2rem;
-}
-
-.cards {
-  display: grid;
-  gap: 45svh;
-}
-
-.card {
-  position: relative;
-  background: var(--white);
-}
-
-.card img {
-  width: 100%;
-  height: auto;
-}
-
-.card-body {
-  display: grid;
-  gap: var(--s2);
-  justify-items: start;
-  padding: var(--s2);
-}
-
-/* The case number sits in one pixel of the case colour. */
-.card h3 {
-  display: flex;
-  gap: var(--s1);
-  align-items: center;
-}
-
-.number {
-  display: grid;
-  flex: none;
-  width: var(--s4);
-  height: var(--s4);
-  place-items: center;
+html:not(.js) .scene {
   background: var(--case);
 }
 
-.card-line {
-  max-width: 65ch;
+.scene h3 {
+  font-size: var(--poster);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
 }
 
-/* The whole card opens the case study. */
-.card .btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.scene h3 span {
+  display: block;
+}
+
+.scene-text {
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+  justify-items: start;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--s1);
-  font: 400 var(--small) / var(--loose) var(--mono);
+  font: 400 var(--body) / var(--loose) var(--mono);
 }
 
 /* Topics are not filters, so they are plain text with a slash between them. */
@@ -488,10 +486,41 @@ h1 {
   margin-left: var(--s1);
 }
 
-/* About: the empty space first shows the portrait with the face clear. */
+.media img {
+  width: 100%;
+  height: auto;
+}
+
+/* A tablet that runs off the edge of the screen. */
+.media-tablet {
+  margin-right: calc(-1 * var(--gutter));
+}
+
+.media-tablet img {
+  border: solid var(--black);
+  border-width: var(--s2) 0 var(--s2) var(--s2);
+}
+
+/* Three phones at different heights. */
+.media-phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s2);
+  align-items: start;
+}
+
+.media-phones img:nth-child(2) {
+  margin-top: 24%;
+}
+
+.media-phones img:nth-child(3) {
+  margin-top: 8%;
+}
+
+/* About: the face shows alone first, then the card arrives. */
 .about {
-  padding-block: 90svh var(--s4);
-  pointer-events: none;
+  margin-top: 120vh;
+  padding: 88vh var(--gutter) var(--s4);
 }
 
 .about-card {
@@ -501,7 +530,6 @@ h1 {
   padding: var(--s3);
   border: var(--line) solid var(--black);
   background: var(--white);
-  pointer-events: auto;
 }
 
 .about-card img {
@@ -512,6 +540,34 @@ h1 {
 
 .about-card p:not([class]) {
   max-width: 60ch;
+}
+
+/* The phones drift at different speeds. No script, and only where the browser supports it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .media-phones img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    .media-phones img:nth-child(2) {
+      --drift: 18%;
+    }
+
+    .media-phones img:nth-child(3) {
+      --drift: 9%;
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(var(--drift, 0%));
+  }
+
+  to {
+    transform: translateY(calc(-1 * var(--drift, 0%)));
+  }
 }
 
 /* Case study modals */
@@ -649,9 +705,16 @@ html:not(.js) .case:target {
 }
 
 .contact {
-  padding-block: var(--s8);
+  padding-block: var(--s12);
   background: var(--black);
   color: var(--white);
+}
+
+.contact h2 {
+  font-size: var(--poster);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
 }
 
 .contact .wrap {
@@ -703,6 +766,10 @@ html:not(.js) .case:target {
     font-size: var(--section);
   }
 
+  .bar nav {
+    padding-inline: var(--s4) var(--s2);
+  }
+
   .bar ul {
     gap: var(--s4);
     font-size: var(--body);
@@ -751,65 +818,99 @@ html:not(.js) .case:target {
     --display: 2.441rem;
   }
 
-  /* Text column on the left, portrait pinned on the right. */
   .stage {
-    --view: calc(100svh - var(--bar));
-    --photo: min(var(--view), 60rem, 70vw);
-    display: grid;
-    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
-    padding-inline: max(var(--gutter), calc((100vw - 64rem) / 2 + var(--gutter)));
+    --gutter: var(--s8);
+    --face: 58%;
   }
 
-  .hero,
-  .projects,
-  .about {
-    grid-column: 1;
+  .contact .wrap,
+  .site-footer .wrap {
+    max-width: none;
+    padding-inline: var(--s8);
   }
 
-  .portrait {
-    display: flex;
-    grid-row: 1 / span 3;
-    grid-column: 1 / -1;
-    align-items: flex-end;
-    align-self: start;
-    top: var(--bar);
-    height: var(--view);
-    /* The face starts 30% into the photo: place that point just past the text column. */
-    margin: 0 0 0 calc(28.5rem - var(--photo) * 1.2 * 0.3);
-  }
-
-  .portrait-box {
-    flex: none;
-    height: var(--photo);
-  }
-
-  .hero {
-    grid-row: 1;
-    gap: var(--s4);
-    align-content: center;
-    min-height: var(--view);
-    padding-block: var(--s4);
-  }
-
-  .projects {
-    grid-row: 2;
-    padding-top: var(--s8);
-  }
-
-  .cards {
-    gap: var(--s12);
-  }
-
-  .about {
-    display: grid;
-    grid-row: 3;
+  /* A caption strip under the poster. */
+  .intro {
+    grid-template-columns: 1fr auto;
+    gap: var(--s1) var(--s6);
     align-items: center;
-    min-height: var(--view);
-    margin-top: 40svh;
-    padding-block: var(--s4);
+    padding: var(--s3) var(--gutter);
+  }
+
+  .intro .lead {
+    max-width: none;
+  }
+
+  .intro .actions {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  h1 {
+    font-size: var(--section);
+  }
+
+  .scene {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--s8) var(--s4);
+  }
+
+  .scene h3 {
+    grid-column: 1 / -1;
+  }
+
+  /* Signing Together: text low on the left, tablet off the right edge. */
+  .scene-text {
+    grid-row: 2;
+    grid-column: 1 / span 4;
+    align-self: end;
+  }
+
+  .media {
+    grid-row: 2;
+    grid-column: 5 / -1;
+  }
+
+  /* The Lost Traveller: phones first, text on the right, title pushed right. */
+  .tone-2.scene h3 {
+    text-align: right;
+  }
+
+  .tone-2 .scene-text {
+    grid-column: 9 / -1;
+    align-self: start;
+  }
+
+  .tone-2 .media {
+    grid-column: 1 / span 8;
+    margin-right: var(--s4);
+  }
+
+  /* Soton City Art Gallery: narrow phones in the middle of a wide space. */
+  .tone-3 .scene-text {
+    align-self: center;
+  }
+
+  .tone-3 .media {
+    grid-column: 5 / -1;
+    margin-left: var(--s4);
+  }
+
+  .media-phones {
+    gap: var(--s4);
+  }
+
+  .about {
+    display: grid;
+    align-items: center;
+    justify-items: start;
+    min-height: 100vh;
+    margin-top: 170vh;
+    padding-block: var(--s8);
   }
 
   .about-card {
+    width: min(27rem, 33vw);
     padding: var(--s4);
   }
 

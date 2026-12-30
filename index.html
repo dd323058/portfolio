@@ -15,7 +15,7 @@
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="tiles.js" defer></script>
+  <script src="wall.js" defer></script>
   <script src="nav.js" defer></script>
   <script src="cases.js" defer></script>
 </head>
@@ -53,198 +53,118 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- The portrait stays on screen while these sections scroll past it. -->
+    <!-- .pin stays on screen while these sections scroll over it. wall.js draws its pixels. -->
     <div class="stage" id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">hi. I am Dan&nbsp;Cardoso. <span class="role">Product Designer</span></h1>
-        <p class="lead">I research what moves people, then design what inspires them to act.</p>
-        <p class="actions">
-          <a class="btn" href="#projects">See projects</a>
-          <a class="btn btn-quiet" href="#contact">Contact me</a>
-        </p>
-      </section>
-
-      <div class="portrait" data-tiles>
-        <!-- The About pattern from the Figma file, one row of letters per grid row. tiles.js repeats it to fill the screen behind the portrait. -->
-        <canvas class="backdrop" aria-hidden="true" data-rows="oooooo.......ooooo yyyyyy.......yyyyy ttttt........ttttt ccccc........ccccc ccccc........ccccc ccccc........ccccc bbbbb........bbbbb .cccc........cckcc ccccc........cckcc ccccck.......ckdcc ccccck......cccccc ccccc........ccccc ccc...........cccc c...............cc .................."></canvas>
+      <div class="pin" data-rows="oooooo.......ooooo yyyyyy.......yyyyy ttttt........ttttt ccccc........ccccc ccccc........ccccc ccccc........ccccc bbbbb........bbbbb .cccc........cckcc ccccc........cckcc ccccck.......ckdcc ccccck......cccccc ccccc........ccccc ccc...........cccc c...............cc ..................">
+        <canvas class="backdrop" aria-hidden="true"></canvas>
         <div class="portrait-box">
           <img src="assets/portrait.webp" width="1152" height="960" fetchpriority="high"
-               alt="Portrait of Dan Cardoso: short curly dark hair, a beard, round glasses and a green jumper. Coloured square tiles cover the face until the About section, where it is clear.">
-          <!-- data-steps: one letter per layout, in scroll order. "." means no tile. The last two leave the face clear. -->
+               alt="Portrait of Dan Cardoso: short curly dark hair, a beard, round glasses and a green jumper. Large square tiles with letters cover the face until the About section, where it is clear.">
           <svg viewBox="0 0 1152 960" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
-            <use href="#tile-d" x="768" y="0" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="832" y="0" data-steps="......d." opacity="0"/>
-            <use href="#tile-v" x="896" y="0" data-steps="......v." opacity="0"/>
-            <use href="#tile-v" x="64" y="64" data-steps="......v." opacity="0"/>
-            <use href="#tile-t" x="128" y="64" data-steps="......t." opacity="0"/>
-            <use href="#tile-t" x="192" y="64" data-steps="......t." opacity="0"/>
-            <use href="#tile-t" x="256" y="64" data-steps="......t." opacity="0"/>
-            <use href="#tile-t" x="320" y="64" data-steps="......t." opacity="0"/>
-            <use href="#tile-v" x="896" y="64" data-steps="......v." opacity="0"/>
-            <use href="#tile-d" x="960" y="64" data-steps="......d." opacity="0"/>
-            <use href="#tile-v" x="64" y="128" data-steps="......v." opacity="0"/>
-            <use href="#tile-k" x="192" y="128" data-steps="......k." opacity="0"/>
-            <use href="#tile-k" x="256" y="128" data-steps="......k." opacity="0"/>
-            <use href="#tile-o" x="896" y="128" data-steps="......o." opacity="0"/>
-            <use href="#tile-d" x="960" y="128" data-steps="......d." opacity="0"/>
-            <use href="#tile-v" x="64" y="192" data-steps="......v." opacity="0"/>
-            <use href="#tile-h" x="128" y="192" data-steps="......h." opacity="0"/>
-            <use href="#tile-d" x="192" y="192" data-steps="......d." opacity="0"/>
-            <use href="#tile-y" x="256" y="192" data-steps="......y." opacity="0"/>
-            <use href="#tile-k" x="320" y="192" data-steps="......k." opacity="0"/>
-            <use href="#tile-d" x="384" y="192" data-steps="dc.cd..."/>
-            <use href="#tile-v" x="448" y="192" data-steps="vvvhhh.."/>
-            <use href="#tile-k" x="640" y="192" data-steps="kkcwwd.."/>
-            <use href="#tile-v" x="704" y="192" data-steps="vvdhhc.."/>
-            <use href="#tile-d" x="896" y="192" data-steps="......d." opacity="0"/>
-            <use href="#tile-o" x="1024" y="192" data-steps="......o." opacity="0"/>
-            <use href="#tile-o" x="1088" y="192" data-steps="......o." opacity="0"/>
-            <use href="#tile-d" x="128" y="256" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="192" y="256" data-steps="......d." opacity="0"/>
-            <use href="#tile-h" x="256" y="256" data-steps="......h." opacity="0"/>
-            <use href="#tile-c" x="320" y="256" data-steps="......c." opacity="0"/>
-            <use href="#tile-c" x="384" y="256" data-steps="cc.dd..."/>
-            <use href="#tile-b" x="448" y="256" data-steps="bbvooh.."/>
-            <use href="#tile-t" x="512" y="256" data-steps="tkkbww.."/>
-            <use href="#tile-y" x="576" y="256" data-steps="y..t...."/>
-            <use href="#tile-v" x="640" y="256" data-steps="vtohby.."/>
-            <use href="#tile-v" x="704" y="256" data-steps="vtohby.."/>
-            <use href="#tile-v" x="768" y="256" data-steps="vtohby.."/>
-            <use href="#tile-d" x="960" y="256" data-steps="......d." opacity="0"/>
-            <use href="#tile-o" x="1024" y="256" data-steps="......o." opacity="0"/>
-            <use href="#tile-o" x="1088" y="256" data-steps="......o." opacity="0"/>
-            <use href="#tile-d" x="128" y="320" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="192" y="320" data-steps="......d." opacity="0"/>
-            <use href="#tile-c" x="256" y="320" data-steps="......c." opacity="0"/>
-            <use href="#tile-o" x="448" y="320" data-steps="ohbyvo.."/>
-            <use href="#tile-o" x="512" y="320" data-steps="ohbyvo.."/>
-            <use href="#tile-y" x="576" y="320" data-steps="ywbtko.."/>
-            <use href="#tile-y" x="640" y="320" data-steps="yhotvy.."/>
-            <use href="#tile-h" x="704" y="320" data-steps="hhovvy.."/>
-            <use href="#tile-v" x="768" y="320" data-steps="vtohby.."/>
-            <use href="#tile-c" x="832" y="320" data-steps="..c..db." opacity="0"/>
-            <use href="#tile-b" x="896" y="320" data-steps="......b." opacity="0"/>
-            <use href="#tile-h" x="960" y="320" data-steps="......h." opacity="0"/>
-            <use href="#tile-h" x="1024" y="320" data-steps="......h." opacity="0"/>
-            <use href="#tile-b" x="128" y="384" data-steps="......b." opacity="0"/>
-            <use href="#tile-c" x="192" y="384" data-steps="......c." opacity="0"/>
-            <use href="#tile-w" x="256" y="384" data-steps="......w." opacity="0"/>
-            <use href="#tile-o" x="448" y="384" data-steps="ootyyb.."/>
-            <use href="#tile-o" x="512" y="384" data-steps="ootyyb.."/>
-            <use href="#tile-k" x="576" y="384" data-steps="kkkwww.."/>
-            <use href="#tile-t" x="640" y="384" data-steps="ttobby.."/>
-            <use href="#tile-t" x="704" y="384" data-steps="ttobby.."/>
-            <use href="#tile-v" x="768" y="384" data-steps="vtohby.."/>
-            <use href="#tile-v" x="832" y="384" data-steps="..v..h.." opacity="0"/>
-            <use href="#tile-k" x="960" y="384" data-steps="......k." opacity="0"/>
-            <use href="#tile-v" x="1024" y="384" data-steps="......v." opacity="0"/>
-            <use href="#tile-o" x="192" y="448" data-steps="......o." opacity="0"/>
-            <use href="#tile-o" x="256" y="448" data-steps="......o." opacity="0"/>
-            <use href="#tile-o" x="448" y="448" data-steps="ootyyb.."/>
-            <use href="#tile-o" x="512" y="448" data-steps="ootyyb.."/>
-            <use href="#tile-y" x="640" y="448" data-steps="yyvtth.."/>
-            <use href="#tile-d" x="896" y="448" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="960" y="448" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="1024" y="448" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="1088" y="448" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="128" y="512" data-steps="......d." opacity="0"/>
-            <use href="#tile-o" x="192" y="512" data-steps="......o." opacity="0"/>
-            <use href="#tile-o" x="256" y="512" data-steps="......o." opacity="0"/>
-            <use href="#tile-c" x="640" y="512" data-steps="cchddv.."/>
-            <use href="#tile-d" x="704" y="512" data-steps="ddhccv.."/>
-            <use href="#tile-o" x="768" y="512" data-steps="owwykk.."/>
-            <use href="#tile-d" x="896" y="512" data-steps="......d." opacity="0"/>
-            <use href="#tile-c" x="960" y="512" data-steps="......c." opacity="0"/>
-            <use href="#tile-d" x="1024" y="512" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="1088" y="512" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="64" y="576" data-steps="......d." opacity="0"/>
-            <use href="#tile-h" x="128" y="576" data-steps="......h." opacity="0"/>
-            <use href="#tile-h" x="192" y="576" data-steps="......h." opacity="0"/>
-            <use href="#tile-v" x="448" y="576" data-steps="v..h...."/>
-            <use href="#tile-h" x="512" y="576" data-steps="h..v...."/>
-            <use href="#tile-h" x="576" y="576" data-steps="hdyvct.."/>
-            <use href="#tile-d" x="896" y="576" data-steps="......d." opacity="0"/>
-            <use href="#tile-c" x="960" y="576" data-steps="......c." opacity="0"/>
-            <use href="#tile-k" x="1024" y="576" data-steps="......k." opacity="0"/>
-            <use href="#tile-d" x="1088" y="576" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="192" y="640" data-steps="......d." opacity="0"/>
-            <use href="#tile-k" x="448" y="640" data-steps="k..w...."/>
-            <use href="#tile-d" x="768" y="640" data-steps="......d." opacity="0"/>
-            <use href="#tile-c" x="832" y="640" data-steps="......c." opacity="0"/>
-            <use href="#tile-w" x="896" y="640" data-steps="......w." opacity="0"/>
-            <use href="#tile-d" x="960" y="640" data-steps="......d." opacity="0"/>
-            <use href="#tile-t" x="1024" y="640" data-steps="......t." opacity="0"/>
-            <use href="#tile-d" x="1088" y="640" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="64" y="704" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="128" y="704" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="192" y="704" data-steps="......d." opacity="0"/>
-            <use href="#tile-k" x="832" y="704" data-steps="......k." opacity="0"/>
-            <use href="#tile-c" x="896" y="704" data-steps="......c." opacity="0"/>
-            <use href="#tile-d" x="960" y="704" data-steps="......d." opacity="0"/>
-            <use href="#tile-w" x="1024" y="704" data-steps="......w." opacity="0"/>
-            <use href="#tile-d" x="1088" y="704" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="0" y="768" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="896" y="768" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="960" y="768" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="1024" y="768" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="1088" y="768" data-steps="......d." opacity="0"/>
-            <use href="#tile-d" x="1024" y="832" data-steps="......d." opacity="0"/>
+            <use href="#tile-d" x="384" y="192"/>
+            <use href="#tile-v" x="448" y="192"/>
+            <use href="#tile-k" x="640" y="192"/>
+            <use href="#tile-v" x="704" y="192"/>
+            <use href="#tile-c" x="384" y="256"/>
+            <use href="#tile-b" x="448" y="256"/>
+            <use href="#tile-t" x="512" y="256"/>
+            <use href="#tile-y" x="576" y="256"/>
+            <use href="#tile-v" x="640" y="256"/>
+            <use href="#tile-v" x="704" y="256"/>
+            <use href="#tile-v" x="768" y="256"/>
+            <use href="#tile-o" x="448" y="320"/>
+            <use href="#tile-o" x="512" y="320"/>
+            <use href="#tile-y" x="576" y="320"/>
+            <use href="#tile-y" x="640" y="320"/>
+            <use href="#tile-h" x="704" y="320"/>
+            <use href="#tile-v" x="768" y="320"/>
+            <use href="#tile-o" x="448" y="384"/>
+            <use href="#tile-o" x="512" y="384"/>
+            <use href="#tile-k" x="576" y="384"/>
+            <use href="#tile-t" x="640" y="384"/>
+            <use href="#tile-t" x="704" y="384"/>
+            <use href="#tile-v" x="768" y="384"/>
+            <use href="#tile-o" x="448" y="448"/>
+            <use href="#tile-o" x="512" y="448"/>
+            <use href="#tile-y" x="640" y="448"/>
+            <use href="#tile-c" x="640" y="512"/>
+            <use href="#tile-d" x="704" y="512"/>
+            <use href="#tile-o" x="768" y="512"/>
+            <use href="#tile-v" x="448" y="576"/>
+            <use href="#tile-h" x="512" y="576"/>
+            <use href="#tile-h" x="576" y="576"/>
+            <use href="#tile-k" x="448" y="640"/>
           </svg>
         </div>
+        <canvas class="wall" aria-hidden="true"></canvas>
       </div>
 
+      <!-- data-words: what the giant tiles spell over the face, one word per row. -->
+      <section class="hero" aria-labelledby="hero-title" data-words="DAN CARDOSO PRODUCT DESIGNER">
+        <div class="intro">
+          <h1 id="hero-title">Dan&nbsp;Cardoso, <span class="nowrap">Product Designer</span></h1>
+          <p class="lead">I research what moves people, then design what inspires them to act.</p>
+          <p class="actions">
+            <a class="btn" href="#projects">See projects</a>
+            <a class="btn btn-quiet" href="#contact">Contact me</a>
+          </p>
+        </div>
+      </section>
+
       <section class="projects" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">projects</h2>
-        <ul class="cards">
-          <li>
-            <article class="card tone-1" aria-labelledby="project-1">
-              <img src="assets/signing-together.webp" width="1194" height="834" loading="lazy" alt="">
-              <div class="card-body">
-                <h3 id="project-1"><span class="number" aria-hidden="true">1</span>Signing Together</h3>
-                <p class="flag">Draft text</p>
-                <p class="card-line">A tablet storybook for hearing parents and their deaf children to learn British Sign Language together.</p>
-                <ul class="tags" aria-label="Topics">
-                  <li>Tablet</li>
-                  <li>Accessibility</li>
-                  <li>Learning</li>
-                </ul>
-                <a class="btn" href="#signing-together" aria-haspopup="dialog">View case study<span class="visually-hidden">: Signing Together</span></a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="card tone-2" aria-labelledby="project-2">
-              <img src="assets/the-lost-traveller.webp" width="1440" height="900" loading="lazy" alt="">
-              <div class="card-body">
-                <h3 id="project-2"><span class="number" aria-hidden="true">2</span>The Lost Traveller</h3>
-                <p class="flag">Draft text</p>
-                <p class="card-line">A solo tabletop <span class="nowrap">role-playing</span> game for mobile, played in <span class="nowrap">10-minute</span> sessions.</p>
-                <ul class="tags" aria-label="Topics">
-                  <li>Mobile</li>
-                  <li>AI</li>
-                  <li>Research</li>
-                </ul>
-                <a class="btn" href="#the-lost-traveller" aria-haspopup="dialog">View case study<span class="visually-hidden">: The Lost Traveller</span></a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="card tone-3" aria-labelledby="project-3">
-              <img src="assets/soton-city-art-gallery.webp" width="1440" height="900" loading="lazy" alt="">
-              <div class="card-body">
-                <h3 id="project-3"><span class="number" aria-hidden="true">3</span>Soton City Art Gallery</h3>
-                <p class="flag">Draft text</p>
-                <p class="card-line">A gallery app for people who don’t know the language of art.</p>
-                <ul class="tags" aria-label="Topics">
-                  <li>Mobile</li>
-                  <li>Interviews</li>
-                  <li>Design system</li>
-                </ul>
-                <a class="btn" href="#soton-city-art-gallery" aria-haspopup="dialog">View case study<span class="visually-hidden">: Soton City Art Gallery</span></a>
-              </div>
-            </article>
-          </li>
-        </ul>
+        <h2 id="projects-title" class="visually-hidden">projects</h2>
+      <article class="scene tone-1" aria-labelledby="project-1" data-words="SIGNING TOGETHER">
+        <h3 id="project-1"><span>Signing </span><span>Together</span></h3>
+        <div class="media media-tablet">
+          <img src="assets/signing-together.webp" width="1194" height="834" loading="lazy" alt="">
+        </div>
+        <div class="scene-text">
+          <p class="flag">Draft text</p>
+          <p class="lead">A tablet storybook for hearing parents and their deaf children to learn British Sign Language together.</p>
+          <ul class="tags" aria-label="Topics">
+            <li>Tablet</li>
+            <li>Accessibility</li>
+            <li>Learning</li>
+          </ul>
+          <a class="btn" href="#signing-together" aria-haspopup="dialog">View case study<span class="visually-hidden">: Signing Together</span></a>
+        </div>
+      </article>
+      <article class="scene tone-2" aria-labelledby="project-2" data-words="THE LOST TRAVELLER">
+        <h3 id="project-2"><span>The Lost </span><span>Traveller</span></h3>
+        <div class="media media-phones">
+          <img src="assets/traveller-1.webp" width="720" height="1558" loading="lazy" alt="">
+          <img src="assets/traveller-2.webp" width="720" height="1558" loading="lazy" alt="">
+          <img src="assets/traveller-3.webp" width="720" height="1558" loading="lazy" alt="">
+        </div>
+        <div class="scene-text">
+          <p class="flag">Draft text</p>
+          <p class="lead">A solo tabletop <span class="nowrap">role-playing</span> game for mobile, played in <span class="nowrap">10-minute</span> sessions.</p>
+          <ul class="tags" aria-label="Topics">
+            <li>Mobile</li>
+            <li>AI</li>
+            <li>Research</li>
+          </ul>
+          <a class="btn" href="#the-lost-traveller" aria-haspopup="dialog">View case study<span class="visually-hidden">: The Lost Traveller</span></a>
+        </div>
+      </article>
+      <article class="scene tone-3" aria-labelledby="project-3" data-words="SOTON CITY GALLERY">
+        <h3 id="project-3"><span>Soton City </span><span>Art Gallery</span></h3>
+        <div class="media media-phones">
+          <img src="assets/gallery-1.webp" width="480" height="1022" loading="lazy" alt="">
+          <img src="assets/gallery-2.webp" width="480" height="1022" loading="lazy" alt="">
+          <img src="assets/gallery-3.webp" width="480" height="1022" loading="lazy" alt="">
+        </div>
+        <div class="scene-text">
+          <p class="flag">Draft text</p>
+          <p class="lead">A gallery app for people who don’t know the language of art.</p>
+          <ul class="tags" aria-label="Topics">
+            <li>Mobile</li>
+            <li>Interviews</li>
+            <li>Design system</li>
+          </ul>
+          <a class="btn" href="#soton-city-art-gallery" aria-haspopup="dialog">View case study<span class="visually-hidden">: Soton City Art Gallery</span></a>
+        </div>
+      </article>
       </section>
 
       <section class="about" id="about" aria-labelledby="about-title">
@@ -262,8 +182,8 @@
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 id="contact-title">contact</h2>
-        <p class="lead">Looking for a Product Designer? Let’s talk.</p>
+        <h2 id="contact-title">Let’s talk.</h2>
+        <p class="lead">Looking for a Product Designer? Message me.</p>
         <p class="actions">
           <a class="btn" href="https://www.linkedin.com/in/danilohcesar/">Message me on LinkedIn</a>
           <!-- When the address is confirmed, replace the span with: <a class="btn btn-quiet" href="mailto:…">…</a> -->
