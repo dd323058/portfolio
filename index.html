@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="tiles.js" defer></script>
+  <script src="nav.js" defer></script>
   <script src="cases.js" defer></script>
 </head>
 <body>
@@ -47,6 +48,7 @@
           <li><a href="#contact">contact</a></li>
         </ul>
       </nav>
+      <span class="marker" aria-hidden="true"></span>
     </div>
   </header>
 
@@ -195,10 +197,10 @@
         <h2 id="projects-title">projects</h2>
         <ul class="cards">
           <li>
-            <article class="card" aria-labelledby="project-1">
+            <article class="card tone-1" aria-labelledby="project-1">
               <img src="assets/signing-together.webp" width="1194" height="834" loading="lazy" alt="">
               <div class="card-body">
-                <h3 id="project-1"><span aria-hidden="true">.1 </span>Signing Together</h3>
+                <h3 id="project-1"><span class="number" aria-hidden="true">1</span>Signing Together</h3>
                 <p class="flag">Draft text</p>
                 <p class="card-line">A tablet storybook for hearing parents and their deaf children to learn British Sign Language together.</p>
                 <ul class="tags" aria-label="Topics">
@@ -211,10 +213,10 @@
             </article>
           </li>
           <li>
-            <article class="card" aria-labelledby="project-2">
+            <article class="card tone-2" aria-labelledby="project-2">
               <img src="assets/the-lost-traveller.webp" width="1440" height="900" loading="lazy" alt="">
               <div class="card-body">
-                <h3 id="project-2"><span aria-hidden="true">.2 </span>The Lost Traveller</h3>
+                <h3 id="project-2"><span class="number" aria-hidden="true">2</span>The Lost Traveller</h3>
                 <p class="flag">Draft text</p>
                 <p class="card-line">A solo tabletop <span class="nowrap">role-playing</span> game for mobile, played in <span class="nowrap">10-minute</span> sessions.</p>
                 <ul class="tags" aria-label="Topics">
@@ -227,10 +229,10 @@
             </article>
           </li>
           <li>
-            <article class="card" aria-labelledby="project-3">
+            <article class="card tone-3" aria-labelledby="project-3">
               <img src="assets/soton-city-art-gallery.webp" width="1440" height="900" loading="lazy" alt="">
               <div class="card-body">
-                <h3 id="project-3"><span aria-hidden="true">.3 </span>Soton City Art Gallery</h3>
+                <h3 id="project-3"><span class="number" aria-hidden="true">3</span>Soton City Art Gallery</h3>
                 <p class="flag">Draft text</p>
                 <p class="card-line">A gallery app for people who don’t know the language of art.</p>
                 <ul class="tags" aria-label="Topics">
@@ -279,7 +281,7 @@
   </footer>
 
   <!-- Case studies. Each has its own address, such as /#signing-together. Without JavaScript they open through :target. -->
-  <dialog class="case" id="signing-together" aria-labelledby="case-1">
+  <dialog class="case tone-1" id="signing-together" aria-labelledby="case-1">
     <div class="case-bar">
       <h2 id="case-1" tabindex="-1">Signing Together</h2>
       <a class="btn btn-quiet" href="#projects" data-close>Close</a>
@@ -317,7 +319,7 @@
       <p><a class="btn" href="#the-lost-traveller" data-next>Next case study: The Lost Traveller</a></p>
     </div>
   </dialog>
-  <dialog class="case" id="the-lost-traveller" aria-labelledby="case-2">
+  <dialog class="case tone-2" id="the-lost-traveller" aria-labelledby="case-2">
     <div class="case-bar">
       <h2 id="case-2" tabindex="-1">The Lost Traveller</h2>
       <a class="btn btn-quiet" href="#projects" data-close>Close</a>
@@ -370,7 +372,7 @@
       <p><a class="btn" href="#soton-city-art-gallery" data-next>Next case study: Soton City Art Gallery</a></p>
     </div>
   </dialog>
-  <dialog class="case" id="soton-city-art-gallery" aria-labelledby="case-3">
+  <dialog class="case tone-3" id="soton-city-art-gallery" aria-labelledby="case-3">
     <div class="case-bar">
       <h2 id="case-3" tabindex="-1">Soton City Art Gallery</h2>
       <a class="btn btn-quiet" href="#projects" data-close>Close</a>

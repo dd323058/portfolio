@@ -19,8 +19,10 @@
   font-display: swap;
 }
 
-/* Colours come from the Figma variables. Orange is the only accent for links and
-   buttons, always with black text or on black: white on orange fails contrast. */
+/* Colours come from the Figma variables, and each one has a job:
+   orange is for actions, always with black text or on black (white on orange fails contrast);
+   yellow, teal and blue each mark one case study, always with black text;
+   the tiles of the portrait mix all of them. */
 :root {
   --black: #000;
   --white: #fff;
@@ -33,6 +35,29 @@
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans: "Roboto", system-ui, sans-serif;
 
+  /* Space: the pixel is the unit. A portrait tile is 64px (--s8) and every gap, padding
+     and height is a part of it: a half, a quarter, an eighth. */
+  --half: 0.25rem;
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s6: 3rem;
+  --s8: 4rem;
+  --s12: 6rem;
+  --line: 2px;
+
+  /* Motion: three durations, one curve. */
+  --quick: 120ms; /* hover and press */
+  --move: 240ms; /* something changes place */
+  --open: 600ms; /* a card becomes a case study */
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+
+  /* States */
+  --hover: var(--black);
+  --hover-ink: var(--white);
+  --press: #333;
+
   /* Type: five sizes and two weights (400 and 600). JetBrains Mono for titles, leads
      and labels, Roboto for reading. Each step is 1.2 times the last, 1.25 on desktop. */
   --small: 0.875rem;
@@ -41,10 +66,22 @@
   --section: 1.44rem;
   --display: clamp(1.728rem, 8.8vw, 2.074rem);
   --tight: 1.2;
-  --open: 1.5;
+  --loose: 1.5;
 
   --bar: 4rem;
   --gutter: 1rem;
+}
+
+.tone-1 {
+  --case: var(--yellow);
+}
+
+.tone-2 {
+  --case: var(--teal);
+}
+
+.tone-3 {
+  --case: var(--blue);
 }
 
 *,
@@ -142,9 +179,9 @@ main:focus {
 .skip {
   position: fixed;
   z-index: 20;
-  top: 0.75rem;
-  left: 0.75rem;
-  padding: 0.75rem 1rem;
+  top: var(--s2);
+  left: var(--s2);
+  padding: var(--s2) var(--s2);
   background: var(--white);
   font-family: var(--mono);
 }
@@ -162,11 +199,12 @@ main:focus {
 }
 
 .bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 1rem;
+  column-gap: var(--s1);
   max-width: 64rem;
   min-height: var(--bar);
   margin-inline: auto;
@@ -178,15 +216,29 @@ main:focus {
 .bar a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: var(--s6);
   text-decoration: none;
 }
 
-.bar a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--orange);
-  text-decoration-thickness: 4px;
-  text-underline-offset: 6px;
+.bar li a {
+  padding-inline: var(--half);
+}
+
+/* The square of the Figma menu. nav.js moves it to the section on screen. */
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--s1);
+  height: var(--s1);
+  background: var(--black);
+  transition:
+    transform var(--move) var(--ease),
+    opacity var(--quick) var(--ease);
+}
+
+.marker:not([data-on]) {
+  opacity: 0;
 }
 
 .brand {
@@ -195,7 +247,8 @@ main:focus {
 
 .bar ul {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--half);
+  margin-inline: calc(-1 * var(--half));
   font-size: var(--small);
 }
 
@@ -203,16 +256,16 @@ main:focus {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--s2);
 }
 
 .btn,
 .pending {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
-  padding: 0.5rem 1.25rem;
-  border: 2px solid var(--black);
+  min-height: var(--s6);
+  padding: var(--s1) var(--s3);
+  border: var(--line) solid var(--black);
   font: 400 var(--body) / 1.4 var(--mono);
 }
 
@@ -226,10 +279,33 @@ main:focus {
   background: var(--white);
 }
 
-.btn:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
+/* States: the same for buttons, menu links and cards. Colours flip on black sections. */
+.btn,
+.bar a,
+.site-footer a {
+  transition:
+    background-color var(--quick) var(--ease),
+    color var(--quick) var(--ease);
+}
+
+@media (hover: hover) {
+  .btn:hover,
+  .bar a:hover,
+  .site-footer a:hover {
+    background: var(--hover);
+    color: var(--hover-ink);
+  }
+
+  .card:hover {
+    outline: var(--line) solid var(--black);
+  }
+}
+
+.btn:active,
+.bar a:active,
+.site-footer a:active {
+  background: var(--press);
+  color: var(--hover-ink);
 }
 
 .pending {
@@ -240,10 +316,10 @@ main:focus {
 
 .flag {
   width: fit-content;
-  padding: 0.125rem 0.5rem;
+  padding: 0 var(--s1);
   background: var(--black);
   color: var(--white);
-  font: 400 var(--small) / var(--open) var(--mono);
+  font: 400 var(--small) / var(--loose) var(--mono);
 }
 
 .visually-hidden {
@@ -276,7 +352,7 @@ main:focus {
   --height: calc((100vw + 4rem) * 960 / 1152);
   position: sticky;
   top: max(var(--bar), calc(100lvh - var(--height))); /* rests on the bottom edge */
-  margin: 1.5rem calc(-2rem - var(--gutter)) 0;
+  margin: var(--s3) calc(-2rem - var(--gutter)) 0;
 }
 
 /* Pattern behind the portrait at About. tiles.js sets its size and place. */
@@ -300,9 +376,9 @@ main:focus {
 /* Hero */
 .hero {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--s3);
   justify-items: start;
-  padding-top: 1.75rem;
+  padding-top: var(--s4);
 }
 
 h1 {
@@ -319,7 +395,7 @@ h1 {
 /* One style for every opening line: hero, About, contact and case studies. */
 .lead {
   max-width: 48ch;
-  font: 400 var(--title) / var(--open) var(--mono);
+  font: 400 var(--title) / var(--loose) var(--mono);
 }
 
 /* Projects: the gaps between cards let the portrait show through. */
@@ -337,7 +413,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   height: 4rem;
-  padding-left: 1.25rem;
+  padding-left: var(--s2);
   background: var(--white);
 }
 
@@ -366,9 +442,25 @@ h1 {
 
 .card-body {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--s2);
   justify-items: start;
-  padding: 1.25rem;
+  padding: var(--s2);
+}
+
+/* The case number sits in one pixel of the case colour. */
+.card h3 {
+  display: flex;
+  gap: var(--s1);
+  align-items: center;
+}
+
+.number {
+  display: grid;
+  flex: none;
+  width: var(--s4);
+  height: var(--s4);
+  place-items: center;
+  background: var(--case);
 }
 
 .card-line {
@@ -385,29 +477,29 @@ h1 {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 0.75rem;
-  font: 400 var(--small) / var(--open) var(--mono);
+  gap: 0 var(--s1);
+  font: 400 var(--small) / var(--loose) var(--mono);
 }
 
 /* Topics are not filters, so they are plain text with a slash between them. */
 .tags li:not(:last-child)::after {
   content: "/";
   content: "/" / ""; /* keeps the slash out of screen readers */
-  margin-left: 0.75rem;
+  margin-left: var(--s1);
 }
 
 /* About: the empty space first shows the portrait with the face clear. */
 .about {
-  padding-block: 90svh 2rem;
+  padding-block: 90svh var(--s4);
   pointer-events: none;
 }
 
 .about-card {
   display: grid;
-  gap: 1rem;
+  gap: var(--s2);
   justify-items: start;
-  padding: 1.5rem;
-  border: 2px solid var(--black);
+  padding: var(--s3);
+  border: var(--line) solid var(--black);
   background: var(--white);
   pointer-events: auto;
 }
@@ -446,6 +538,30 @@ html:has(dialog[open]) {
   background: rgb(0 0 0 / 0.75);
 }
 
+/* cases.js draws the pixels that turn a card into its case study. */
+.pixels {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .bar a,
+  .site-footer a,
+  .marker {
+    transition: none;
+  }
+}
+
 html:not(.js) .case:target {
   display: block;
   position: fixed;
@@ -460,10 +576,10 @@ html:not(.js) .case:target {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 1.25rem;
-  border-bottom: 2px solid var(--black);
-  background: var(--white);
+  gap: var(--s2);
+  padding: var(--s1) var(--s2);
+  border-bottom: var(--line) solid var(--black);
+  background: var(--case);
 }
 
 .case-bar h2 {
@@ -478,9 +594,9 @@ html:not(.js) .case:target {
 
 .case-body {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--s3);
   justify-items: start;
-  padding: 1.25rem;
+  padding: var(--s2);
 }
 
 .case-body img {
@@ -490,14 +606,14 @@ html:not(.js) .case:target {
 
 .case-text {
   display: grid;
-  gap: 2rem;
+  gap: var(--s4);
   width: 100%;
-  padding-block: 1rem;
+  padding-block: var(--s2);
 }
 
 .case-text section {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--s2);
   align-content: start;
 }
 
@@ -508,8 +624,8 @@ html:not(.js) .case:target {
 
 .case-text ul {
   display: grid;
-  gap: 0.75rem;
-  padding-left: 1.25rem;
+  gap: var(--s1);
+  padding-left: var(--s3);
   list-style: square;
 }
 
@@ -518,26 +634,29 @@ html:not(.js) .case:target {
 }
 
 .case-text figcaption {
-  margin-top: 0.5rem;
-  font: 400 var(--small) / var(--open) var(--mono);
+  margin-top: var(--s1);
+  font: 400 var(--small) / var(--loose) var(--mono);
 }
 
 /* Contact and footer */
 .contact,
 .site-footer {
+  --hover: var(--white);
+  --hover-ink: var(--black);
+  --press: var(--grey-light);
   position: relative;
   z-index: 1;
 }
 
 .contact {
-  padding-block: 4rem;
+  padding-block: var(--s8);
   background: var(--black);
   color: var(--white);
 }
 
 .contact .wrap {
   display: grid;
-  gap: 1.5rem;
+  gap: var(--s3);
 }
 
 .contact :focus-visible,
@@ -548,7 +667,7 @@ html:not(.js) .case:target {
 }
 
 .site-footer {
-  padding-block: 1rem;
+  padding-block: var(--s2);
   border-top: 1px solid var(--grey);
   background: var(--black);
   color: var(--white);
@@ -560,13 +679,13 @@ html:not(.js) .case:target {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: var(--s1) var(--s4);
 }
 
 .site-footer a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: var(--s6);
   color: var(--orange);
   text-underline-offset: 5px;
 }
@@ -585,22 +704,16 @@ html:not(.js) .case:target {
   }
 
   .bar ul {
-    gap: 1rem;
+    gap: var(--s4);
     font-size: var(--body);
   }
 
-  .bar li + li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+  .card-body {
+    padding: var(--s3);
   }
 
-  /* The small square between menu items in the Figma file. */
-  .bar li + li::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    background: var(--black);
+  .projects h2 {
+    padding-left: var(--s3);
   }
 }
 
@@ -609,27 +722,25 @@ html:not(.js) .case:target {
     width: calc(100% - 4rem);
     height: auto;
     max-height: calc(100dvh - 4rem);
-    border-inline: 1.5rem solid;
+    border-inline: var(--s3) solid;
     border-image: linear-gradient(
-        var(--orange) 0 20%,
-        var(--black) 20% 35%,
-        var(--white) 35% 40%,
-        var(--black) 40% 45%,
-        var(--blue) 45% 60%,
-        var(--yellow) 60% 70%,
-        var(--teal) 70% 80%,
-        var(--black) 80% 90%,
-        var(--orange) 90% 100%
+        var(--case) 0 25%,
+        var(--black) 25% 35%,
+        var(--white) 35% 45%,
+        var(--black) 45% 50%,
+        var(--case) 50% 80%,
+        var(--white) 80% 85%,
+        var(--black) 85% 100%
       )
       1;
   }
 
   .case-body {
-    padding: 2rem;
+    padding: var(--s4);
   }
 
   .case-bar {
-    padding-inline: 2rem;
+    padding-inline: var(--s4);
   }
 }
 
@@ -674,19 +785,19 @@ html:not(.js) .case:target {
 
   .hero {
     grid-row: 1;
-    gap: 1.75rem;
+    gap: var(--s4);
     align-content: center;
     min-height: var(--view);
-    padding-block: 2rem;
+    padding-block: var(--s4);
   }
 
   .projects {
     grid-row: 2;
-    padding-top: 4rem;
+    padding-top: var(--s8);
   }
 
   .cards {
-    gap: 6rem;
+    gap: var(--s12);
   }
 
   .about {
@@ -695,20 +806,20 @@ html:not(.js) .case:target {
     align-items: center;
     min-height: var(--view);
     margin-top: 40svh;
-    padding-block: 2rem;
+    padding-block: var(--s4);
   }
 
   .about-card {
-    padding: 2rem;
+    padding: var(--s4);
   }
 
   .contact {
-    padding-block: 6rem;
+    padding-block: var(--s12);
   }
 
   .case-text {
     grid-template-columns: 1fr 1fr;
-    gap: 2.5rem 3rem;
+    gap: var(--s6);
   }
 
   .case-text figure {
@@ -721,6 +832,6 @@ html:not(.js) .case:target {
   .card,
   .about-card,
   .case {
-    border: 2px solid;
+    border: var(--line) solid;
   }
 }
