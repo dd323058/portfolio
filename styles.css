@@ -357,6 +357,12 @@ h3 {
   text-align: center;
 }
 
+img.card-image {
+  width: 100%;
+  height: auto;
+  padding: 0;
+}
+
 /* About */
 .about {
   overflow: hidden;
