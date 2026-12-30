@@ -36,6 +36,37 @@
     update();
     place();
   });
+
+  const card = document.querySelector('.about-card');
+  const contact = document.querySelector('.contact');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let last = window.scrollY;
+  let down = true;
+
+  const hold = () => {
+    card.style.setProperty('--hold', `${window.innerHeight - card.offsetHeight}px`);
+  };
+
+  const settle = () => {
+    if (still.matches || document.querySelector('dialog[open]')) return;
+    const edge = parseFloat(getComputedStyle(contact, '::before').height) || 0;
+    const height = window.innerHeight;
+    const top = contact.getBoundingClientRect().top;
+    if (top <= 1 || top >= height + edge - 1) return;
+    const end = document.documentElement.scrollHeight - height;
+    const next = window.scrollY + top;
+    const goal = end - next < height / 4 ? end : next;
+    window.scrollTo({ top: down ? goal : next - height - edge, behavior: 'smooth' });
+  };
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY !== last) down = window.scrollY > last;
+    last = window.scrollY;
+  }, { passive: true });
+  window.addEventListener('scrollend', settle);
+  window.addEventListener('resize', hold);
+  new ResizeObserver(hold).observe(card);
+  hold();
   document.fonts?.ready.then(place);
   update();
 })();

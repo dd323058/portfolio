@@ -1157,9 +1157,41 @@ html:not(.js) .case:target {
 }
 
 .contact {
+  --tile: var(--s4);
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--s8));
+  min-height: calc(100svh - var(--s8));
   padding-block: var(--s12);
   background: var(--black);
   color: var(--white);
+  scroll-margin-top: calc(-1 * var(--bar));
+}
+
+.js .about::after {
+  content: "";
+  display: block;
+  height: calc(140vh + var(--s4) * 4);
+}
+
+.js .about-card {
+  position: sticky;
+  top: var(--hold, 0);
+}
+
+.js .contact {
+  margin-top: -100vh;
+}
+
+.js .contact::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: calc(var(--tile) * 4);
+  background: inherit;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 4' shape-rendering='crispEdges'%3E%3Cpath transform='matrix(1 0 0 -1 0 4)' d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM23 3h1v1h-1z'/%3E%3C/svg%3E") 0 0 / calc(var(--tile) * 24) 100% repeat-x;
 }
 
 .contact h2 {
@@ -1351,6 +1383,10 @@ html:not(.js) .case:target {
     padding-top: 0;
   }
 
+  .about {
+    scroll-margin-top: calc(-1 * var(--bar));
+  }
+
   .about-card {
     display: grid;
     grid-template-rows: 1fr auto;
@@ -1376,7 +1412,13 @@ html:not(.js) .case:target {
   }
 
   .contact {
-    padding-block: var(--s12);
+    --tile: var(--s8);
+  }
+
+  .js .about::after {
+    content: "";
+    display: block;
+    height: calc(140vh + var(--s8) * 4);
   }
 
   .case-page {
