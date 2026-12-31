@@ -28,6 +28,7 @@
   --yellow: #ffe455;
   --teal: #01aca4;
   --blue: #94c4f4;
+  --lilac: #c9a7f5;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans: "Roboto", system-ui, sans-serif;
 
@@ -74,6 +75,10 @@
 
 .tone-3 {
   --case: var(--blue);
+}
+
+.tone-4 {
+  --case: var(--lilac);
 }
 
 *,
@@ -1324,16 +1329,19 @@ html:not(.js) .case:target {
     grid-column: 5 / -1;
   }
 
-  .tone-2.scene h3 {
+  .tone-2.scene h3,
+  .tone-4.scene h3 {
     text-align: right;
   }
 
-  .tone-2 .scene-text {
+  .tone-2 .scene-text,
+  .tone-4 .scene-text {
     grid-column: 9 / -1;
     align-self: start;
   }
 
-  .tone-2.scene .media {
+  .tone-2.scene .media,
+  .tone-4.scene .media {
     grid-column: 1 / span 8;
     margin-right: var(--s4);
   }
@@ -1357,7 +1365,8 @@ html:not(.js) .case:target {
     clip-path: polygon(25% 0, 50% 0, 50% 33.4%, 75% 33.4%, 75% 0, 100% 0, 100% 100%, 50% 100%, 50% 66.7%, 0 66.7%, 0 33.4%, 25% 33.4%);
   }
 
-  .tone-2.scene::before {
+  .tone-2.scene::before,
+  .tone-4.scene::before {
     justify-self: start;
     margin: calc(-1 * var(--unit)) 0 0 calc(-1 * var(--gutter));
   }
@@ -1375,7 +1384,8 @@ html:not(.js) .case:target {
     clip-path: polygon(0 0, 33.4% 0, 33.4% 50%, 100% 50%, 100% 100%, 33.4% 100%, 33.4% 50%, 0 50%);
   }
 
-  .tone-2.scene::after {
+  .tone-2.scene::after,
+  .tone-4.scene::after {
     grid-column: 1 / span 8;
     justify-self: end;
     margin-inline: 0;
