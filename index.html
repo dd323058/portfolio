@@ -130,7 +130,6 @@
           <img src="assets/traveller-3.webp" width="720" height="1558" loading="lazy" alt="">
         </div>
         <div class="scene-text">
-          <p class="flag">Draft text</p>
           <p class="lead">A solo tabletop <span class="nowrap">role-playing</span> game for mobile, played in <span class="nowrap">10-minute</span> sessions.</p>
           <ul class="tags" aria-label="Topics">
             <li>Mobile</li>
@@ -148,7 +147,6 @@
           <img src="assets/gallery-3.webp" width="480" height="1022" loading="lazy" alt="">
         </div>
         <div class="scene-text">
-          <p class="flag">Draft text</p>
           <p class="lead">A gallery app for people who don’t know the language of art.</p>
           <ul class="tags" aria-label="Topics">
             <li>Mobile</li>
@@ -182,14 +180,12 @@
           <h2 id="about-title"><span>About </span><span>me</span></h2>
           <div class="about-text">
             <noscript><img src="assets/portrait.webp" width="1152" height="960" alt="Portrait of Dan Cardoso with the face clear."></noscript>
-            <p class="flag">Draft text</p>
             <p class="about-lead">I design ways in for people who feel left out.</p>
             <p>My recent projects look at what keeps people away: sign language at home, long rules in tabletop games, art terms in a gallery. I research the barrier first, then design and prototype a way around it.</p>
             <dl class="facts">
               <div><dt>Studies</dt><dd>MA UX Design, Falmouth University</dd><dd>UX Design bootcamp, The School of UX, 2024</dd></div>
               <div><dt>Looking for</dt><dd>A Product Designer role</dd></div>
             </dl>
-            <p class="actions"><span class="pending">Resume: PDF to be added</span></p>
           </div>
         </div>
       </section>
@@ -201,7 +197,6 @@
         <p class="lead">Looking for a Product Designer? Message me.</p>
         <p class="actions">
           <a class="btn" href="https://www.linkedin.com/in/danilohcesar/">Message me on LinkedIn</a>
-          <span class="pending">Email: address to be added</span>
         </p>
       </div>
     </section>
@@ -247,9 +242,15 @@
           <p>Learning signs is only part of communication. Parents also need to get their child’s attention, wait and take turns.</p>
           <p><strong>How might a short story help parents practise these moments at home?</strong></p>
         </section>
-        <div class="slots">
-          <p class="slot">Images: story scenes from “The party”, to be added</p>
-        </div>
+        <figure class="shots wide">
+          <img src="assets/signing-story-1.webp" width="1194" height="834" loading="lazy"
+               alt="An open storybook. Children play at a loud birthday party while a child with a hearing device stands alone at the door, looking worried. The caption reads: So many people. So much noise. So much happening.">
+          <img src="assets/signing-story-2.webp" width="1194" height="834" loading="lazy"
+               alt="The same child up close, standing still while the party blurs into red and orange noise around them. The caption reads: The child stopped playing. For a moment, they stood still.">
+          <img src="assets/signing-story-3.webp" width="1194" height="834" loading="lazy"
+               alt="The parent turns to look at the child across the party. A yellow tab on the page reads Sign Hello.">
+          <figcaption>Three scenes from “The party”. A yellow tab appears when the story reaches a sign.</figcaption>
+        </figure>
         <section>
           <h3>Research and testing</h3>
           <p>I reviewed the literature and existing tools, then ran think-aloud sessions with six hearing parents of Deaf or hard of hearing children, all BSL beginners.</p>
@@ -261,10 +262,6 @@
             <li><strong>Round 2: HTML prototype</strong> Three parents. The calm tone and three-step guidance worked. The sign was still a placeholder, so parents could not test the main task. They also asked who made the signs and whether Deaf signers had checked them.</li>
           </ol>
         </figure>
-        <div class="slots">
-          <p class="slot">Images: round 1 wireframe, to be added</p>
-          <p class="slot">Images: round 2 HTML prototype, to be added</p>
-        </div>
         <section class="decisions">
           <h3>Key decisions</h3>
           <div class="feature">
@@ -319,7 +316,6 @@
       <header class="case-cover">
         <h2 id="case-2" tabindex="-1"><span>The Lost </span><span>Traveller</span></h2>
         <div class="case-intro">
-          <p class="flag">Draft text and numbers</p>
           <p class="lead">A solo tabletop <span class="nowrap">role-playing</span> game for mobile, played in <span class="nowrap">10-minute</span> sessions.</p>
         </div>
         <dl class="facts">
@@ -343,25 +339,38 @@
         <section>
           <h3>Problem</h3>
           <p>Tabletop role-playing is popular but hard to join. Sessions last 3 to 4 hours, game masters are scarce and the rules are long. I treated this as a problem of access, not only of interface.</p>
+          <p><strong>How might people enjoy a rich story without the time, the rules or the pressure of a live table?</strong></p>
         </section>
         <section>
           <h3>Who it is for</h3>
           <p>Arden, 31, is the main persona: a former player who misses the stories but avoids live games because of schedules, tools and anxiety. The research also covered active players and people who had never played.</p>
         </section>
         <section>
+          <h3>Research</h3>
+          <p>I began with a thematic analysis of role-playing communities on Reddit. Then I surveyed 35 former players, active players and non-players, with consent and ethics approval. Three needs came up again and again.</p>
+          <ul>
+            <li>Sessions that can be finished in ten minutes.</li>
+            <li>No rules to memorise.</li>
+            <li>Accessibility from the start, such as high contrast and support for screen readers.</li>
+          </ul>
+          <p>I recruited people through role-playing communities, so the answers say less about those who have never tried these games.</p>
+        </section>
+        <figure class="diagram pairs">
+          <figcaption>From barrier to design</figcaption>
+          <ul>
+            <li><strong>Too busy for long sessions</strong> Sessions of 10 minutes, with a recap when the player returns.</li>
+            <li><strong>Rulebooks feel overwhelming</strong> No rules to learn. Players write in their own words.</li>
+            <li><strong>Live play feels stressful</strong> A solo game, played at any time.</li>
+          </ul>
+        </figure>
+        <section>
           <h3>Process</h3>
           <ul>
-            <li>Thematic analysis of role-playing communities on Reddit.</li>
-            <li>A survey of 35 people, with consent and ethics approval.</li>
             <li>Design in Figma, with several versions of the main screen.</li>
             <li>A remote, unmoderated test in Maze with 5 people.</li>
             <li>A working prototype in Replit, with AI helping to write the code.</li>
           </ul>
         </section>
-        <div class="slots">
-          <p class="slot">Diagram: themes from the Reddit analysis, to be added</p>
-          <p class="slot">Chart: survey answers, to be added</p>
-        </div>
         <figure class="dark">
           <img src="assets/the-lost-traveller-iterations.webp" width="1440" height="900" loading="lazy"
                alt="Three versions of the main game screen. The first has health bars, quick actions and a text field. The second removes the bars and uses a voice button. The third keeps the calmer layout and brings back a text field.">
@@ -387,18 +396,38 @@
           </ol>
         </figure>
         <section>
+          <h3>The Wisp</h3>
+          <p>The Wisp is the guide the player talks to. Its light changes shape and colour with its status. Its answers follow four simple rules of good conversation: say enough, be truthful, stay on topic and be clear. This keeps the text short, but it also makes the character less expressive.</p>
+        </section>
+        <figure class="shots strip">
+          <img src="assets/traveller-wisp.webp" width="1200" height="200" loading="lazy"
+               alt="Six round lights in a row. The first three are teal, the fourth is green and yellow, and the last two are red and pink.">
+          <figcaption>Six visual states of The Wisp.</figcaption>
+        </figure>
+        <section>
           <h3>Result</h3>
           <p>The Figma prototype scored 82 on the System Usability Scale, and all 5 people managed to start a session. That is a good sign, but the sample is small and covered one task. The main problem was slow text generation.</p>
-          <p>Still open: whether 10 minutes is enough for experienced players.</p>
         </section>
         <figure class="numbers">
-          <figcaption>The evidence so far <span class="flag">Draft numbers</span></figcaption>
+          <figcaption>The evidence so far</figcaption>
           <ul>
             <li><svg viewBox="0 0 10 4" aria-hidden="true" focusable="false"><path d="M0 0h0.86v0.86h-0.86zM1 0h0.86v0.86h-0.86zM2 0h0.86v0.86h-0.86zM3 0h0.86v0.86h-0.86zM4 0h0.86v0.86h-0.86zM5 0h0.86v0.86h-0.86zM6 0h0.86v0.86h-0.86zM7 0h0.86v0.86h-0.86zM8 0h0.86v0.86h-0.86zM9 0h0.86v0.86h-0.86zM0 1h0.86v0.86h-0.86zM1 1h0.86v0.86h-0.86zM2 1h0.86v0.86h-0.86zM3 1h0.86v0.86h-0.86zM4 1h0.86v0.86h-0.86zM5 1h0.86v0.86h-0.86zM6 1h0.86v0.86h-0.86zM7 1h0.86v0.86h-0.86zM8 1h0.86v0.86h-0.86zM9 1h0.86v0.86h-0.86zM0 2h0.86v0.86h-0.86zM1 2h0.86v0.86h-0.86zM2 2h0.86v0.86h-0.86zM3 2h0.86v0.86h-0.86zM4 2h0.86v0.86h-0.86zM5 2h0.86v0.86h-0.86zM6 2h0.86v0.86h-0.86zM7 2h0.86v0.86h-0.86zM8 2h0.86v0.86h-0.86zM9 2h0.86v0.86h-0.86zM0 3h0.86v0.86h-0.86zM1 3h0.86v0.86h-0.86zM2 3h0.86v0.86h-0.86zM3 3h0.86v0.86h-0.86zM4 3h0.86v0.86h-0.86z"/></svg><strong>35</strong> people answered the survey</li>
             <li><svg viewBox="0 0 10 1" aria-hidden="true" focusable="false"><path d="M0 0h0.86v0.86h-0.86zM1 0h0.86v0.86h-0.86zM2 0h0.86v0.86h-0.86zM3 0h0.86v0.86h-0.86zM4 0h0.86v0.86h-0.86z"/></svg><strong>5 of 5</strong> people started a session in the remote test</li>
             <li><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M0 0h0.86v0.86h-0.86zM1 0h0.86v0.86h-0.86zM2 0h0.86v0.86h-0.86zM3 0h0.86v0.86h-0.86zM4 0h0.86v0.86h-0.86zM5 0h0.86v0.86h-0.86zM6 0h0.86v0.86h-0.86zM7 0h0.86v0.86h-0.86zM8 0h0.86v0.86h-0.86zM9 0h0.86v0.86h-0.86zM0 1h0.86v0.86h-0.86zM1 1h0.86v0.86h-0.86zM2 1h0.86v0.86h-0.86zM3 1h0.86v0.86h-0.86zM4 1h0.86v0.86h-0.86zM5 1h0.86v0.86h-0.86zM6 1h0.86v0.86h-0.86zM7 1h0.86v0.86h-0.86zM8 1h0.86v0.86h-0.86zM9 1h0.86v0.86h-0.86zM0 2h0.86v0.86h-0.86zM1 2h0.86v0.86h-0.86zM2 2h0.86v0.86h-0.86zM3 2h0.86v0.86h-0.86zM4 2h0.86v0.86h-0.86zM5 2h0.86v0.86h-0.86zM6 2h0.86v0.86h-0.86zM7 2h0.86v0.86h-0.86zM8 2h0.86v0.86h-0.86zM9 2h0.86v0.86h-0.86zM0 3h0.86v0.86h-0.86zM1 3h0.86v0.86h-0.86zM2 3h0.86v0.86h-0.86zM3 3h0.86v0.86h-0.86zM4 3h0.86v0.86h-0.86zM5 3h0.86v0.86h-0.86zM6 3h0.86v0.86h-0.86zM7 3h0.86v0.86h-0.86zM8 3h0.86v0.86h-0.86zM9 3h0.86v0.86h-0.86zM0 4h0.86v0.86h-0.86zM1 4h0.86v0.86h-0.86zM2 4h0.86v0.86h-0.86zM3 4h0.86v0.86h-0.86zM4 4h0.86v0.86h-0.86zM5 4h0.86v0.86h-0.86zM6 4h0.86v0.86h-0.86zM7 4h0.86v0.86h-0.86zM8 4h0.86v0.86h-0.86zM9 4h0.86v0.86h-0.86zM0 5h0.86v0.86h-0.86zM1 5h0.86v0.86h-0.86zM2 5h0.86v0.86h-0.86zM3 5h0.86v0.86h-0.86zM4 5h0.86v0.86h-0.86zM5 5h0.86v0.86h-0.86zM6 5h0.86v0.86h-0.86zM7 5h0.86v0.86h-0.86zM8 5h0.86v0.86h-0.86zM9 5h0.86v0.86h-0.86zM0 6h0.86v0.86h-0.86zM1 6h0.86v0.86h-0.86zM2 6h0.86v0.86h-0.86zM3 6h0.86v0.86h-0.86zM4 6h0.86v0.86h-0.86zM5 6h0.86v0.86h-0.86zM6 6h0.86v0.86h-0.86zM7 6h0.86v0.86h-0.86zM8 6h0.86v0.86h-0.86zM9 6h0.86v0.86h-0.86zM0 7h0.86v0.86h-0.86zM1 7h0.86v0.86h-0.86zM2 7h0.86v0.86h-0.86zM3 7h0.86v0.86h-0.86zM4 7h0.86v0.86h-0.86zM5 7h0.86v0.86h-0.86zM6 7h0.86v0.86h-0.86zM7 7h0.86v0.86h-0.86zM8 7h0.86v0.86h-0.86zM9 7h0.86v0.86h-0.86zM0 8h0.86v0.86h-0.86zM1 8h0.86v0.86h-0.86z"/><path class="off" d="M2 8h0.86v0.86h-0.86zM3 8h0.86v0.86h-0.86zM4 8h0.86v0.86h-0.86zM5 8h0.86v0.86h-0.86zM6 8h0.86v0.86h-0.86zM7 8h0.86v0.86h-0.86zM8 8h0.86v0.86h-0.86zM9 8h0.86v0.86h-0.86zM0 9h0.86v0.86h-0.86zM1 9h0.86v0.86h-0.86zM2 9h0.86v0.86h-0.86zM3 9h0.86v0.86h-0.86zM4 9h0.86v0.86h-0.86zM5 9h0.86v0.86h-0.86zM6 9h0.86v0.86h-0.86zM7 9h0.86v0.86h-0.86zM8 9h0.86v0.86h-0.86zM9 9h0.86v0.86h-0.86z"/></svg><strong>82</strong> points out of 100 on the System Usability Scale</li>
           </ul>
         </figure>
+        <section>
+          <h3>Still open</h3>
+          <ul>
+            <li>Dice rolls and a limit of five mistakes still show on screen, so the rules are not fully hidden yet.</li>
+            <li>Whether 10 minutes is enough for experienced players.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Reflection</h3>
+          <p>At first I let AI write the code from broad prompts. It was fast, but it kept undoing decisions I had already made in Figma. I changed the way I worked: I described the layout and the interactions in detail, and kept only the code that respected them.</p>
+          <p>AI was most useful here as a partner with clear limits. Its results were only as good as the rules and design decisions around it.</p>
+        </section>
       </div>
       <a class="case-next tone-3" href="#soton-city-art-gallery" data-next>
         <span class="btn">Next case study</span>
@@ -411,14 +440,14 @@
       <header class="case-cover">
         <h2 id="case-3" tabindex="-1"><span>Soton City </span><span>Art Gallery</span></h2>
         <div class="case-intro">
-          <p class="flag">Draft text</p>
           <p class="lead">A gallery app for people who don’t know the language of art.</p>
         </div>
         <dl class="facts">
           <div><dt>Role</dt><dd>UX Designer, individual project</dd></div>
           <div><dt>Context</dt><dd>Google UX Design Certificate, course project</dd></div>
           <div><dt>Year</dt><dd>2023</dd></div>
-          <div><dt>Evidence</dt><dd>Clickable Figma prototype, no usage data</dd></div>
+          <div><dt>Duration</dt><dd>120 hours</dd></div>
+          <div><dt>Evidence</dt><dd>Interviews and a user test, no usage data</dd></div>
         </dl>
         <div class="media media-phones">
           <img src="assets/gallery-1.webp" width="480" height="1022" loading="lazy"
@@ -435,28 +464,55 @@
         <section>
           <h3>Problem</h3>
           <p>Many people are interested in art but run into complex terms, little time to visit and little information about lesser-known artists.</p>
+          <p>The goal was an app that uses plain words, gives space to emerging artists, and makes it easy to explore the collection, book a workshop and plan a visit.</p>
         </section>
+        <figure class="numbers">
+          <figcaption>Where 120 hours went. One square is one hour.</figcaption>
+          <ul>
+            <li><svg viewBox="0 0 10 2" aria-hidden="true" focusable="false"><path d="M0 0h0.86v0.86h-0.86zM1 0h0.86v0.86h-0.86zM2 0h0.86v0.86h-0.86zM3 0h0.86v0.86h-0.86zM4 0h0.86v0.86h-0.86zM5 0h0.86v0.86h-0.86zM6 0h0.86v0.86h-0.86zM7 0h0.86v0.86h-0.86zM8 0h0.86v0.86h-0.86zM9 0h0.86v0.86h-0.86zM0 1h0.86v0.86h-0.86zM1 1h0.86v0.86h-0.86z"/></svg><strong>12</strong> hours of research: interviews and personas</li>
+            <li><svg viewBox="0 0 10 2" aria-hidden="true" focusable="false"><path d="M0 0h0.86v0.86h-0.86zM1 0h0.86v0.86h-0.86zM2 0h0.86v0.86h-0.86zM3 0h0.86v0.86h-0.86zM4 0h0.86v0.86h-0.86zM5 0h0.86v0.86h-0.86zM6 0h0.86v0.86h-0.86zM7 0h0.86v0.86h-0.86zM8 0h0.86v0.86h-0.86zM9 0h0.86v0.86h-0.86zM0 1h0.86v0.86h-0.86zM1 1h0.86v0.86h-0.86zM2 1h0.86v0.86h-0.86zM3 1h0.86v0.86h-0.86zM4 1h0.86v0.86h-0.86zM5 1h0.86v0.86h-0.86zM6 1h0.86v0.86h-0.86zM7 1h0.86v0.86h-0.86zM8 1h0.86v0.86h-0.86zM9 1h0.86v0.86h-0.86z"/></svg><strong>20</strong> hours of prototyping: app structure and wireframes</li>
+            <li><svg viewBox="0 0 10 8" aria-hidden="true" focusable="false"><path d="M0 0h0.86v0.86h-0.86zM1 0h0.86v0.86h-0.86zM2 0h0.86v0.86h-0.86zM3 0h0.86v0.86h-0.86zM4 0h0.86v0.86h-0.86zM5 0h0.86v0.86h-0.86zM6 0h0.86v0.86h-0.86zM7 0h0.86v0.86h-0.86zM8 0h0.86v0.86h-0.86zM9 0h0.86v0.86h-0.86zM0 1h0.86v0.86h-0.86zM1 1h0.86v0.86h-0.86zM2 1h0.86v0.86h-0.86zM3 1h0.86v0.86h-0.86zM4 1h0.86v0.86h-0.86zM5 1h0.86v0.86h-0.86zM6 1h0.86v0.86h-0.86zM7 1h0.86v0.86h-0.86zM8 1h0.86v0.86h-0.86zM9 1h0.86v0.86h-0.86zM0 2h0.86v0.86h-0.86zM1 2h0.86v0.86h-0.86zM2 2h0.86v0.86h-0.86zM3 2h0.86v0.86h-0.86zM4 2h0.86v0.86h-0.86zM5 2h0.86v0.86h-0.86zM6 2h0.86v0.86h-0.86zM7 2h0.86v0.86h-0.86zM8 2h0.86v0.86h-0.86zM9 2h0.86v0.86h-0.86zM0 3h0.86v0.86h-0.86zM1 3h0.86v0.86h-0.86zM2 3h0.86v0.86h-0.86zM3 3h0.86v0.86h-0.86zM4 3h0.86v0.86h-0.86zM5 3h0.86v0.86h-0.86zM6 3h0.86v0.86h-0.86zM7 3h0.86v0.86h-0.86zM8 3h0.86v0.86h-0.86zM9 3h0.86v0.86h-0.86zM0 4h0.86v0.86h-0.86zM1 4h0.86v0.86h-0.86zM2 4h0.86v0.86h-0.86zM3 4h0.86v0.86h-0.86zM4 4h0.86v0.86h-0.86zM5 4h0.86v0.86h-0.86zM6 4h0.86v0.86h-0.86zM7 4h0.86v0.86h-0.86zM8 4h0.86v0.86h-0.86zM9 4h0.86v0.86h-0.86zM0 5h0.86v0.86h-0.86zM1 5h0.86v0.86h-0.86zM2 5h0.86v0.86h-0.86zM3 5h0.86v0.86h-0.86zM4 5h0.86v0.86h-0.86zM5 5h0.86v0.86h-0.86zM6 5h0.86v0.86h-0.86zM7 5h0.86v0.86h-0.86zM8 5h0.86v0.86h-0.86zM9 5h0.86v0.86h-0.86zM0 6h0.86v0.86h-0.86zM1 6h0.86v0.86h-0.86zM2 6h0.86v0.86h-0.86zM3 6h0.86v0.86h-0.86zM4 6h0.86v0.86h-0.86zM5 6h0.86v0.86h-0.86zM6 6h0.86v0.86h-0.86zM7 6h0.86v0.86h-0.86zM8 6h0.86v0.86h-0.86zM9 6h0.86v0.86h-0.86zM0 7h0.86v0.86h-0.86zM1 7h0.86v0.86h-0.86zM2 7h0.86v0.86h-0.86zM3 7h0.86v0.86h-0.86zM4 7h0.86v0.86h-0.86zM5 7h0.86v0.86h-0.86zM6 7h0.86v0.86h-0.86zM7 7h0.86v0.86h-0.86zM8 7h0.86v0.86h-0.86zM9 7h0.86v0.86h-0.86z"/></svg><strong>80</strong> hours of design: visual concept, design system, app icon and components</li>
+            <li><svg viewBox="0 0 10 1" aria-hidden="true" focusable="false"><path d="M0 0h0.86v0.86h-0.86zM1 0h0.86v0.86h-0.86zM2 0h0.86v0.86h-0.86zM3 0h0.86v0.86h-0.86zM4 0h0.86v0.86h-0.86zM5 0h0.86v0.86h-0.86zM6 0h0.86v0.86h-0.86zM7 0h0.86v0.86h-0.86z"/></svg><strong>8</strong> hours of testing: user test and feedback</li>
+          </ul>
+        </figure>
+        <section>
+          <h3>Research</h3>
+          <p>I interviewed people with different backgrounds and turned what I learned into empathy maps, personas and a journey map. The research overturned my first assumption, that visitors already knew art terms.</p>
+        </section>
+        <figure class="diagram pairs">
+          <figcaption>What got in the way</figcaption>
+          <ul>
+            <li><strong>Art terms</strong> Complex words made it hard to enjoy the gallery.</li>
+            <li><strong>Unknown artists</strong> Information about lesser-known artists was hard to find.</li>
+            <li><strong>Little time</strong> Busy people struggled to visit often.</li>
+            <li><strong>Old and new</strong> Traditional art can feel far from modern tastes, above all for younger people.</li>
+          </ul>
+        </figure>
         <section>
           <h3>Who it is for</h3>
-          <p>Two personas guided the work. Liam, 25, visits to relax, has little time and gets lost in the vocabulary. Emily, 30, is a curator who looks for emerging artists and wants to attract a younger audience.</p>
+          <p>Two personas guided the work. Liam, 25, works in marketing. He visits to relax, has little time and gets lost in the vocabulary.</p>
+          <p>Emily, 30, is a curator. She looks for emerging artists and wants to attract a younger audience.</p>
         </section>
-        <div class="slots">
-          <p class="slot">Image: personas, Liam and Emily, to be added</p>
-        </div>
-        <section>
-          <h3>Process</h3>
-          <ul>
-            <li>Research: interviews, personas, user flow and information architecture.</li>
-            <li>Prototyping: app structure, then paper and digital wireframes.</li>
-            <li>Design: visual concept, design system, icon and components.</li>
-            <li>Testing: user test and feedback.</li>
-          </ul>
-          <p>The research overturned my first assumption, that visitors already knew art terms.</p>
-        </section>
-        <div class="slots">
-          <p class="slot">Diagram: user flow and information architecture, to be added</p>
-          <p class="slot">Images: paper and digital wireframes, to be added</p>
-        </div>
+        <figure class="diagram">
+          <figcaption>Liam’s journey and the ideas it gave me</figcaption>
+          <ol>
+            <li><strong>Busy week</strong> Suggest art events for the weekend.</li>
+            <li><strong>Choosing</strong> Show which places are accessible.</li>
+            <li><strong>Visiting</strong> Make tickets simple to book.</li>
+            <li><strong>Looking at art</strong> Let people choose how detailed the text is.</li>
+            <li><strong>After</strong> Suggest what to see next.</li>
+          </ol>
+        </figure>
+        <figure class="shots screens">
+          <img src="assets/gallery-paper.webp" width="1040" height="740" loading="lazy"
+               alt="Ten hand-drawn phone screens in white lines on dark green: discover, search, favourites, visit, profile, an artwork page, events, an event page, ticket booking and the menu.">
+          <figcaption>First ideas on paper, for the main sections and the ticket booking.</figcaption>
+        </figure>
+        <figure class="shots screens">
+          <img src="assets/gallery-wireframes.webp" width="1191" height="450" loading="lazy"
+               alt="Five grey phone wireframes side by side. They show an artist page with an audio description button, a list of artists, a grid of artworks, a galleries page and a grid of collections.">
+          <figcaption>Digital wireframes of the collection: one artist, all artists, artworks, galleries and collections.</figcaption>
+        </figure>
         <section class="decisions">
           <h3>Key decisions</h3>
           <div class="feature">
@@ -477,12 +533,18 @@
             <li><strong>Read</strong> The app tells the story of the work.</li>
           </ol>
         </figure>
-        <div class="slots">
-          <p class="slot">Images: design system, icon and components, to be added</p>
-        </div>
+        <figure class="shots screens">
+          <img src="assets/gallery-style.webp" width="1062" height="770" loading="lazy"
+               alt="Twelve line icons, a card for the Libre Baskerville typeface, a card for Source Sans Pro, and four colours: dark green as the main colour, a darker green, a grey green and a warm brown.">
+          <figcaption>The style guide: icons, two typefaces and four colours.</figcaption>
+        </figure>
         <section>
           <h3>Result</h3>
           <p>A clickable Figma prototype. As a course project, it has no usage data. One person in the study said the app became easier to use and more engaging.</p>
+        </section>
+        <section>
+          <h3>What I learned</h3>
+          <p>Research comes first, and it can prove you wrong. The project also taught me to refine a design with what testing shows, and to think about accessibility and inclusion at every stage.</p>
         </section>
       </div>
       <a class="case-next tone-4" href="#unseen-paths" data-next>
@@ -547,7 +609,7 @@
         <section class="decisions">
           <h3>The solution</h3>
           <div class="feature">
-            <img src="assets/unseen-2.webp" width="402" height="874" loading="lazy" alt="The Choose Your Cards screen. Justice and The Hanged Man are face up, a third space is empty and a row of cards waits face down.">
+            <img src="assets/unseen-5.webp" width="402" height="874" loading="lazy" alt="The Your Daily Spread screen, with three illustrated tarot cards face up: Justice, The Hanged Man and The Lovers.">
             <p><strong>Daily three-card draw.</strong> Each day, users draw three cards for past, present and future. The cards set a reflective tone and give both people natural conversation prompts.</p>
           </div>
           <ul>
@@ -565,9 +627,16 @@
             <li><strong>Reveal</strong> See the profile and photos.</li>
           </ol>
         </figure>
+        <figure class="shots phones">
+          <img src="assets/unseen-1.webp" width="402" height="874" loading="lazy"
+               alt="The home screen. The daily draw shows a glowing blue doorway, the words Your path is waiting to unfold and a yellow button, Reveal Your Path.">
+          <img src="assets/unseen-2.webp" width="402" height="874" loading="lazy"
+               alt="The Choose Your Cards screen. Justice and The Hanged Man are face up, a third space is empty and a row of cards waits face down.">
+          <figcaption>Opening the app and choosing the cards.</figcaption>
+        </figure>
         <section>
           <h3>What the screens show</h3>
-          <p>The screens cover the daily draw, the match and the text chat. Voice chat, the 24-hour reveal and connection points are part of the concept and do not appear in these screens.</p>
+          <p>The screens cover the home page, the daily draw, the match and the text chat. Voice chat, the 24-hour reveal and connection points are part of the concept and do not appear in these screens.</p>
         </section>
         <section>
           <h3>Visual design</h3>

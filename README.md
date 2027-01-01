@@ -4,7 +4,7 @@ Source of Danilo's portfolio site, served with GitHub Pages at [www.dancardoso.c
 
 Plain HTML, CSS and JavaScript. There is no build step: open `index.html`, or run `python3 -m http.server` in this folder.
 
-- `index.html`: the page. Search for "Placeholder", "Draft text", "goes here" and "to be added" to find text that still needs replacing.
+- `index.html`: the page.
 - `styles.css`: colours and type from the Figma file. The type scale is a set of variables at the top.
 - `wall.js`: the pixels. A wall of square tiles spells the name over the face, turns into the colour of each project, and clears at About. `data-words` in `index.html` sets what it spells. With reduced motion each change happens in one step.
 - `cases.js`: opens each case study as a full-screen modal, built tile by tile in the colour of the case. Every case has its own address, such as `/#signing-together`.
