@@ -1,0 +1,332 @@
+media:
+  - name: images
+    label: Images
+    input: assets
+    output: /assets
+    extensions: [webp, jpg, jpeg, png]
+    rename: safe
+
+settings:
+  commit:
+    identity: user
+    templates:
+      create: "Add {path}"
+      update: "Update {path}"
+      delete: "Delete {path}"
+      rename: "Rename {path}"
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    format: json
+    filename:
+      template: "{primary}.json"
+      field: create
+    view:
+      primary: title
+      fields: [title, order, hidden]
+      sort: [order, title]
+      search: [title, summary]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Shown on two lines. Two to four short words work best.
+      - name: order
+        label: Order on the page
+        type: number
+        required: true
+        default: 99
+      - name: hidden
+        label: Hide from the site
+        type: boolean
+        default: false
+        description: The file stays visible in the public GitHub repository.
+      - name: colour
+        label: Colour
+        type: select
+        required: true
+        description: Also sets the layout. Neighbouring projects look best in different colours.
+        options:
+          values:
+            - { value: yellow, label: Yellow }
+            - { value: teal, label: Teal }
+            - { value: blue, label: Blue }
+            - { value: lilac, label: Lilac }
+      - name: tiles
+        label: Words on the giant tiles
+        type: string
+        required: true
+        description: Up to 4 words, 9 letters each.
+        pattern:
+          regex: "^[A-Z0-9]{1,9}( [A-Z0-9]{1,9}){0,3}$"
+          message: Use capital letters, up to 4 words of 9 letters each.
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: One sentence, shown on the project scene and at the top of the case study.
+      - name: tags
+        label: Topics
+        type: string
+        list:
+          max: 4
+      - name: device
+        label: Screens are from a
+        type: select
+        required: true
+        default: phone
+        options:
+          values:
+            - { value: phone, label: Phone }
+            - { value: tablet, label: Tablet }
+      - name: card_images
+        label: Screens on the project scene
+        type: image
+        required: true
+        description: Three for a phone, one for a tablet. Keep each file under 300 KB.
+        list:
+          min: 1
+          max: 3
+      - name: cover_images
+        label: Screens at the top of the case study
+        type: object
+        required: true
+        description: Two for a phone, one for a tablet.
+        list:
+          min: 1
+          max: 2
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: Image description
+            type: text
+            required: true
+            description: Read aloud to people who cannot see the image.
+      - name: facts
+        label: Facts
+        type: object
+        list:
+          max: 6
+          collapsible:
+            collapsed: true
+            summary: "{label}: {value}"
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: value
+            label: Text
+            type: string
+            required: true
+      - name: sections
+        label: Sections
+        type: block
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {heading} {caption}"
+        blocks:
+          - name: text
+            label: Text
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+              - name: body
+                label: Text
+                type: text
+                required: true
+                description: Leave an empty line between paragraphs. Start a line with "- " for a list. Use two asterisks on each side for bold.
+          - name: decisions
+            label: Key decisions
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+              - name: image
+                label: Phone screen beside the first decision
+                type: image
+              - name: alt
+                label: Image description
+                type: text
+              - name: items
+                label: Decisions
+                type: object
+                required: true
+                description: The first one is shown large, on the project colour.
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: "{index}. {title}"
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+          - name: steps
+            label: Steps or cards
+            fields:
+              - name: caption
+                label: Title
+                type: string
+                required: true
+              - name: connected
+                label: Steps in order, joined by a line
+                type: boolean
+                default: true
+              - name: items
+                label: Cards
+                type: object
+                required: true
+                list:
+                  min: 2
+                  max: 5
+                  collapsible:
+                    collapsed: true
+                    summary: "{index}. {title}"
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+          - name: images
+            label: Images
+            fields:
+              - name: caption
+                label: Caption
+                type: string
+                required: true
+              - name: layout
+                label: Layout
+                type: select
+                required: true
+                default: screens
+                options:
+                  values:
+                    - { value: screens, label: One large image }
+                    - { value: wide, label: One large image and two smaller ones }
+                    - { value: phones, label: Phone screens side by side }
+                    - { value: strip, label: Thin image on black }
+                    - { value: dark, label: Full width on a dark background }
+              - name: images
+                label: Images
+                type: object
+                required: true
+                list:
+                  min: 1
+                  max: 4
+                fields:
+                  - name: image
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: Image description
+                    type: text
+                    required: true
+                    description: Read aloud to people who cannot see the image.
+          - name: numbers
+            label: Numbers drawn in squares
+            fields:
+              - name: caption
+                label: Title
+                type: string
+                required: true
+              - name: items
+                label: Numbers
+                type: object
+                required: true
+                list:
+                  min: 1
+                  max: 4
+                  collapsible:
+                    collapsed: true
+                    summary: "{value} {text}"
+                fields:
+                  - name: value
+                    label: Number as written
+                    type: string
+                    required: true
+                  - name: text
+                    label: What it means
+                    type: string
+                    required: true
+                  - name: squares
+                    label: Filled squares
+                    type: number
+                    required: true
+                  - name: total
+                    label: Squares in total
+                    type: number
+                    description: Up to 200. Leave empty when all squares are filled.
+
+  - name: site
+    label: Introduction, About and Contact
+    type: file
+    path: content/site.json
+    format: json
+    operations:
+      delete: false
+    fields:
+      - name: statement
+        label: Opening sentence
+        type: text
+        required: true
+      - name: about_lead
+        label: About, first sentence
+        type: text
+        required: true
+      - name: about_text
+        label: About, text
+        type: text
+        required: true
+      - name: about_facts
+        label: About, facts
+        type: object
+        list:
+          max: 4
+          collapsible:
+            collapsed: true
+            summary: "{label}: {value}"
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: value
+            label: Text
+            type: string
+            required: true
+      - name: contact_text
+        label: Contact, text
+        type: text
+        required: true
+      - name: linkedin
+        label: LinkedIn address
+        type: string
+        required: true
+        pattern:
+          regex: "^https://[^ ]+$"
+          message: Start with https://

@@ -1,0 +1,161 @@
+{
+  "title": "Signing Together",
+  "order": 1,
+  "hidden": false,
+  "colour": "yellow",
+  "tiles": "SIGNING TOGETHER",
+  "summary": "A story-based app concept that helps hearing parents learn British Sign Language (BSL) with their child.",
+  "tags": [
+    "Tablet",
+    "Accessibility",
+    "Learning"
+  ],
+  "device": "tablet",
+  "card_images": [
+    "/assets/signing-together.webp"
+  ],
+  "cover_images": [
+    {
+      "image": "/assets/signing-together.webp",
+      "alt": "The tablet home screen. A large leather-look storybook called The party, marked New story, lies on a wooden table beside four more book spines. One spine is labelled My signs. Buttons at the top read How to read and My signs."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Role",
+      "value": "Research, UX/UI design, prototyping and testing"
+    },
+    {
+      "label": "Context",
+      "value": "Major Project, MA User Experience Design, Falmouth University"
+    },
+    {
+      "label": "Duration",
+      "value": "24 weeks, including 12 weeks of design and testing"
+    },
+    {
+      "label": "Tools",
+      "value": "Figma, Claude Code, Weave, Nano Banana, GPT Image"
+    }
+  ],
+  "sections": [
+    {
+      "_block": "text",
+      "heading": "Overview",
+      "body": "More than 90% of deaf children in the UK are born to hearing parents (Wright et al., 2021). Many of these parents need to learn a new language while family life carries on around them.\n\nSigning Together is a tablet prototype for hearing parents of Deaf or hard of hearing children aged 4 to 9. A short illustrated story pauses at six everyday signs in BSL. Parents can watch each sign, practise it, share it with their child and save it to “My signs”."
+    },
+    {
+      "_block": "text",
+      "heading": "The challenge",
+      "body": "Learning signs is only part of communication. Parents also need to get their child’s attention, wait and take turns.\n\n**How might a short story help parents practise these moments at home?**"
+    },
+    {
+      "_block": "images",
+      "caption": "Three scenes from “The party”. A yellow tab appears when the story reaches a sign.",
+      "layout": "wide",
+      "images": [
+        {
+          "image": "/assets/signing-story-1.webp",
+          "alt": "An open storybook. Children play at a loud birthday party while a child with a hearing device stands alone at the door, looking worried. The caption reads: So many people. So much noise. So much happening."
+        },
+        {
+          "image": "/assets/signing-story-2.webp",
+          "alt": "The same child up close, standing still while the party blurs into red and orange noise around them. The caption reads: The child stopped playing. For a moment, they stood still."
+        },
+        {
+          "image": "/assets/signing-story-3.webp",
+          "alt": "The parent turns to look at the child across the party. A yellow tab on the page reads Sign Hello."
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "Research and testing",
+      "body": "I reviewed the literature and existing tools, then ran think-aloud sessions with six hearing parents of Deaf or hard of hearing children, all BSL beginners."
+    },
+    {
+      "_block": "steps",
+      "caption": "What six parents showed me",
+      "connected": true,
+      "items": [
+        {
+          "title": "Round 1: wireframe",
+          "text": "Three parents. The story felt true to family life, but parents could not replay or slow down the sign. Two wanted to rehearse alone before showing their child."
+        },
+        {
+          "title": "Round 2: HTML prototype",
+          "text": "Three parents. The calm tone and three-step guidance worked. The sign was still a placeholder, so parents could not test the main task. They also asked who made the signs and whether Deaf signers had checked them."
+        }
+      ]
+    },
+    {
+      "_block": "decisions",
+      "heading": "Key decisions",
+      "items": [
+        {
+          "title": "From “together” to “ready, then together”.",
+          "text": "I had assumed parents and children would do every step together. The final sign screen loops, pauses on tap and has a Normal and Slow option, so parents can practise first."
+        },
+        {
+          "title": "Accuracy before visual style.",
+          "text": "I tried using AI to redraw the signs on the story characters, but the results were not accurate enough to copy. I redrew frames from BSL SignBank as a neutral signer instead. A specialist with BSL experience checked every final sign."
+        },
+        {
+          "title": "Words that do not blame the child.",
+          "text": "The specialist suggested changing “Pain” to “Confused”, because “Pain” felt almost medical. The new sign points to the noisy party, not to a problem with the child."
+        },
+        {
+          "title": "Clearer guidance and controls.",
+          "text": "“Sign it together” was too vague for beginners. I replaced it with three clear steps, added pressed and saved states, and renamed the Scrapbook “My signs”."
+        }
+      ]
+    },
+    {
+      "_block": "steps",
+      "caption": "The final design",
+      "connected": true,
+      "items": [
+        {
+          "title": "Story",
+          "text": "Read and tap a sign moment."
+        },
+        {
+          "title": "Sign",
+          "text": "Watch it at normal or slow speed."
+        },
+        {
+          "title": "Steps",
+          "text": "Follow three short ones, with optional practice."
+        },
+        {
+          "title": "Back to the story",
+          "text": "Carry on reading."
+        },
+        {
+          "title": "My signs",
+          "text": "Save the useful ones."
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "Captions",
+      "body": "Captions can be off, in English or in BSL."
+    },
+    {
+      "_block": "text",
+      "heading": "What I learned from testing",
+      "body": "- **Supported:** getting attention and taking turns are real needs for these parents.\n- **Changed:** shared use needs a step where the parent can practise first.\n- **Not tested:** whether parents can reproduce the signs, how they respond to the neutral signer, and the final changes in Figma."
+    },
+    {
+      "_block": "text",
+      "heading": "Reflection",
+      "body": "No Deaf adult reviewed the prototype, and this is its most important limitation. I would involve Deaf adults from the start and include BSL interpretation in the budget.\n\nThe project also changed how I use AI. It can change how a sign looks, but the sign still needs a reliable source and a qualified person to check it."
+    },
+    {
+      "_block": "text",
+      "heading": "Next step",
+      "body": "Test the real signs with parents, then develop a small library of stories with Deaf signers and a partner in Deaf education."
+    }
+  ]
+}

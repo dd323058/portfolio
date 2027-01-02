@@ -1,0 +1,195 @@
+{
+  "title": "The Lost Traveller",
+  "order": 2,
+  "hidden": false,
+  "colour": "teal",
+  "tiles": "THE LOST TRAVELLER",
+  "summary": "A solo tabletop role-playing game for mobile, played in 10-minute sessions.",
+  "tags": [
+    "Mobile",
+    "AI",
+    "Research"
+  ],
+  "device": "phone",
+  "card_images": [
+    "/assets/traveller-1.webp",
+    "/assets/traveller-2.webp",
+    "/assets/traveller-3.webp"
+  ],
+  "cover_images": [
+    {
+      "image": "/assets/traveller-1.webp",
+      "alt": "A dark phone screen that asks for the traveller’s name."
+    },
+    {
+      "image": "/assets/traveller-2.webp",
+      "alt": "A choice of character cards, with The Sigil in front."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Role",
+      "value": "UX Designer, individual project"
+    },
+    {
+      "label": "Context",
+      "value": "MA UX Design, Falmouth University"
+    },
+    {
+      "label": "Year",
+      "value": "2026"
+    },
+    {
+      "label": "Evidence",
+      "value": "35 survey answers, 5 remote tests, System Usability Scale score of 82"
+    }
+  ],
+  "sections": [
+    {
+      "_block": "text",
+      "heading": "Problem",
+      "body": "Tabletop role-playing is popular but hard to join. Sessions last 3 to 4 hours, game masters are scarce and the rules are long. I treated this as a problem of access, not only of interface.\n\n**How might people enjoy a rich story without the time, the rules or the pressure of a live table?**"
+    },
+    {
+      "_block": "text",
+      "heading": "Who it is for",
+      "body": "Arden, 31, is the main persona: a former player who misses the stories but avoids live games because of schedules, tools and anxiety. The research also covered active players and people who had never played."
+    },
+    {
+      "_block": "text",
+      "heading": "Research",
+      "body": "I began with a thematic analysis of role-playing communities on Reddit. Then I surveyed 35 former players, active players and non-players, with consent and ethics approval. Three needs came up again and again.\n\n- Sessions that can be finished in ten minutes.\n- No rules to memorise.\n- Accessibility from the start, such as high contrast and support for screen readers.\n\nI recruited people through role-playing communities, so the answers say less about those who have never tried these games."
+    },
+    {
+      "_block": "steps",
+      "caption": "From barrier to design",
+      "connected": false,
+      "items": [
+        {
+          "title": "Too busy for long sessions",
+          "text": "Sessions of 10 minutes, with a recap when the player returns."
+        },
+        {
+          "title": "Rulebooks feel overwhelming",
+          "text": "No rules to learn. Players write in their own words."
+        },
+        {
+          "title": "Live play feels stressful",
+          "text": "A solo game, played at any time."
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "Process",
+      "body": "- Design in Figma, with several versions of the main screen.\n- A remote, unmoderated test in Maze with 5 people.\n- A working prototype in Replit, with AI helping to write the code."
+    },
+    {
+      "_block": "images",
+      "caption": "Three versions of the main screen: panels, then voice, then a single text conversation.",
+      "layout": "dark",
+      "images": [
+        {
+          "image": "/assets/the-lost-traveller-iterations.webp",
+          "alt": "Three versions of the main game screen. The first has health bars, quick actions and a text field. The second removes the bars and uses a voice button. The third keeps the calmer layout and brings back a text field."
+        }
+      ]
+    },
+    {
+      "_block": "decisions",
+      "heading": "Key decisions",
+      "items": [
+        {
+          "title": "One conversation, no panels.",
+          "text": "Players write what they want to do and the rules run in the background."
+        },
+        {
+          "title": "AI tells the story, code decides.",
+          "text": "Dice, health and inventory run in fixed code, so the language model cannot invent rules."
+        },
+        {
+          "title": "10-minute sessions.",
+          "text": "Players stop when they like and return to a recap. The cost is less room for deep stories."
+        },
+        {
+          "title": "Text instead of voice.",
+          "text": "Voice was more immediate, but one misheard command would break trust."
+        }
+      ]
+    },
+    {
+      "_block": "steps",
+      "caption": "Who does what in a turn",
+      "connected": true,
+      "items": [
+        {
+          "title": "Player",
+          "text": "Writes what they want to do."
+        },
+        {
+          "title": "Fixed code",
+          "text": "Runs the dice, health and inventory."
+        },
+        {
+          "title": "AI",
+          "text": "Tells what happens next."
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "The Wisp",
+      "body": "The Wisp is the guide the player talks to. Its light changes shape and colour with its status. Its answers follow four simple rules of good conversation: say enough, be truthful, stay on topic and be clear. This keeps the text short, but it also makes the character less expressive."
+    },
+    {
+      "_block": "images",
+      "caption": "Six visual states of The Wisp.",
+      "layout": "strip",
+      "images": [
+        {
+          "image": "/assets/traveller-wisp.webp",
+          "alt": "Six round lights in a row. The first three are teal, the fourth is green and yellow, and the last two are red and pink."
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "Result",
+      "body": "The Figma prototype scored 82 on the System Usability Scale, and all 5 people managed to start a session. That is a good sign, but the sample is small and covered one task. The main problem was slow text generation."
+    },
+    {
+      "_block": "numbers",
+      "caption": "The evidence so far",
+      "items": [
+        {
+          "value": "35",
+          "text": "people answered the survey",
+          "squares": 35,
+          "total": 35
+        },
+        {
+          "value": "5 of 5",
+          "text": "people started a session in the remote test",
+          "squares": 5,
+          "total": 5
+        },
+        {
+          "value": "82",
+          "text": "points out of 100 on the System Usability Scale",
+          "squares": 82,
+          "total": 100
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "Still open",
+      "body": "- Dice rolls and a limit of five mistakes still show on screen, so the rules are not fully hidden yet.\n- Whether 10 minutes is enough for experienced players."
+    },
+    {
+      "_block": "text",
+      "heading": "Reflection",
+      "body": "At first I let AI write the code from broad prompts. It was fast, but it kept undoing decisions I had already made in Figma. I changed the way I worked: I described the layout and the interactions in detail, and kept only the code that respected them.\n\nAI was most useful here as a partner with clear limits. Its results were only as good as the rules and design decisions around it."
+    }
+  ]
+}
