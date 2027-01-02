@@ -1,0 +1,234 @@
+{
+  "title": "Soton City Art Gallery",
+  "order": 3,
+  "hidden": false,
+  "colour": "blue",
+  "tiles": "SOTON CITY GALLERY",
+  "summary": "A gallery app for people who don’t know the language of art.",
+  "tags": [
+    "Mobile",
+    "Interviews",
+    "Design system"
+  ],
+  "device": "phone",
+  "card_images": [
+    "/assets/gallery-1.webp",
+    "/assets/gallery-2.webp",
+    "/assets/gallery-3.webp"
+  ],
+  "cover_images": [
+    {
+      "image": "/assets/gallery-1.webp",
+      "alt": "The home screen, with opening times, search and a current exhibition."
+    },
+    {
+      "image": "/assets/gallery-2.webp",
+      "alt": "The Artworks screen, with a grid of paintings."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Role",
+      "value": "UX Designer, individual project"
+    },
+    {
+      "label": "Context",
+      "value": "Google UX Design Certificate, course project"
+    },
+    {
+      "label": "Year",
+      "value": "2023"
+    },
+    {
+      "label": "Duration",
+      "value": "120 hours"
+    },
+    {
+      "label": "Evidence",
+      "value": "Interviews and a user test, no usage data"
+    }
+  ],
+  "sections": [
+    {
+      "_block": "text",
+      "heading": "Problem",
+      "body": "Many people are interested in art but run into complex terms, little time to visit and little information about lesser-known artists.\n\nThe goal was an app that uses plain words, gives space to emerging artists, and makes it easy to explore the collection, book a workshop and plan a visit."
+    },
+    {
+      "_block": "numbers",
+      "caption": "Where 120 hours went. One square is one hour.",
+      "items": [
+        {
+          "value": "12",
+          "text": "hours of research: interviews and personas",
+          "squares": 12,
+          "total": 12
+        },
+        {
+          "value": "20",
+          "text": "hours of prototyping: app structure and wireframes",
+          "squares": 20,
+          "total": 20
+        },
+        {
+          "value": "80",
+          "text": "hours of design: visual concept, design system, app icon and components",
+          "squares": 80,
+          "total": 80
+        },
+        {
+          "value": "8",
+          "text": "hours of testing: user test and feedback",
+          "squares": 8,
+          "total": 8
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "Research",
+      "body": "I interviewed people with different backgrounds and turned what I learned into empathy maps, personas and a journey map. The research overturned my first assumption, that visitors already knew art terms."
+    },
+    {
+      "_block": "steps",
+      "caption": "What got in the way",
+      "connected": false,
+      "items": [
+        {
+          "title": "Art terms",
+          "text": "Complex words made it hard to enjoy the gallery."
+        },
+        {
+          "title": "Unknown artists",
+          "text": "Information about lesser-known artists was hard to find."
+        },
+        {
+          "title": "Little time",
+          "text": "Busy people struggled to visit often."
+        },
+        {
+          "title": "Old and new",
+          "text": "Traditional art can feel far from modern tastes, above all for younger people."
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "Who it is for",
+      "body": "Two personas guided the work. Liam, 25, works in marketing. He visits to relax, has little time and gets lost in the vocabulary.\n\nEmily, 30, is a curator. She looks for emerging artists and wants to attract a younger audience."
+    },
+    {
+      "_block": "steps",
+      "caption": "Liam’s journey and the ideas it gave me",
+      "connected": true,
+      "items": [
+        {
+          "title": "Busy week",
+          "text": "Suggest art events for the weekend."
+        },
+        {
+          "title": "Choosing",
+          "text": "Show which places are accessible."
+        },
+        {
+          "title": "Visiting",
+          "text": "Make tickets simple to book."
+        },
+        {
+          "title": "Looking at art",
+          "text": "Let people choose how detailed the text is."
+        },
+        {
+          "title": "After",
+          "text": "Suggest what to see next."
+        }
+      ]
+    },
+    {
+      "_block": "images",
+      "caption": "First ideas on paper, for the main sections and the ticket booking.",
+      "layout": "screens",
+      "images": [
+        {
+          "image": "/assets/gallery-paper.webp",
+          "alt": "Ten hand-drawn phone screens in white lines on dark green: discover, search, favourites, visit, profile, an artwork page, events, an event page, ticket booking and the menu."
+        }
+      ]
+    },
+    {
+      "_block": "images",
+      "caption": "Digital wireframes of the collection: one artist, all artists, artworks, galleries and collections.",
+      "layout": "screens",
+      "images": [
+        {
+          "image": "/assets/gallery-wireframes.webp",
+          "alt": "Five grey phone wireframes side by side. They show an artist page with an audio description button, a list of artists, a grid of artworks, a galleries page and a grid of collections."
+        }
+      ]
+    },
+    {
+      "_block": "decisions",
+      "heading": "Key decisions",
+      "items": [
+        {
+          "title": "A QR code beside each work.",
+          "text": "Visitors point their phone and get the story, without knowing what to search for."
+        },
+        {
+          "title": "Several ways in.",
+          "text": "Browse by artist, artwork or collection, as a visual gallery or from A to Z."
+        },
+        {
+          "title": "Visit and tickets in one app.",
+          "text": "Opening times, accessibility, events and workshop booking sit together for people with little time."
+        },
+        {
+          "title": "An identity that lets the art lead.",
+          "text": "Dark green, with Libre Baskerville for titles and Source Sans Pro for text."
+        }
+      ],
+      "image": "/assets/gallery-3.webp",
+      "alt": "A screen that scans a painting with the phone camera."
+    },
+    {
+      "_block": "steps",
+      "caption": "From the wall to the story",
+      "connected": true,
+      "items": [
+        {
+          "title": "See",
+          "text": "A visitor stops at a work."
+        },
+        {
+          "title": "Scan",
+          "text": "They point their phone at the QR code beside it."
+        },
+        {
+          "title": "Read",
+          "text": "The app tells the story of the work."
+        }
+      ]
+    },
+    {
+      "_block": "images",
+      "caption": "The style guide: icons, two typefaces and four colours.",
+      "layout": "screens",
+      "images": [
+        {
+          "image": "/assets/gallery-style.webp",
+          "alt": "Twelve line icons, a card for the Libre Baskerville typeface, a card for Source Sans Pro, and four colours: dark green as the main colour, a darker green, a grey green and a warm brown."
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "Result",
+      "body": "A clickable Figma prototype. As a course project, it has no usage data. One person in the study said the app became easier to use and more engaging."
+    },
+    {
+      "_block": "text",
+      "heading": "What I learned",
+      "body": "Research comes first, and it can prove you wrong. The project also taught me to refine a design with what testing shows, and to think about accessibility and inclusion at every stage."
+    }
+  ]
+}

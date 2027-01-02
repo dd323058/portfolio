@@ -1,0 +1,151 @@
+{
+  "title": "Unseen Paths",
+  "order": 4,
+  "hidden": false,
+  "colour": "lilac",
+  "tiles": "UNSEEN PATHS",
+  "summary": "A tarot-inspired dating app for slower, deeper connection.",
+  "tags": [
+    "Mobile",
+    "Concept",
+    "AI illustration"
+  ],
+  "device": "phone",
+  "card_images": [
+    "/assets/unseen-1.webp",
+    "/assets/unseen-2.webp",
+    "/assets/unseen-3.webp"
+  ],
+  "cover_images": [
+    {
+      "image": "/assets/unseen-3.webp",
+      "alt": "A screen that says You have a match, with a planet between the initials of two people and a button labelled Embrace the Connection."
+    },
+    {
+      "image": "/assets/unseen-4.webp",
+      "alt": "A text chat between two people who matched, talking about drawing the same cards."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Role",
+      "value": "UX/UI Designer, individual project"
+    },
+    {
+      "label": "Context",
+      "value": "UX Designthon, MA UX Design, Falmouth University, 2025"
+    },
+    {
+      "label": "Duration",
+      "value": "One week"
+    },
+    {
+      "label": "Evidence",
+      "value": "Concept, not tested with users"
+    }
+  ],
+  "sections": [
+    {
+      "_block": "text",
+      "heading": "Overview",
+      "body": "Unseen Paths is a dating app concept that uses tarot as a ritual for meeting people. Users do not swipe without end. Each day they draw three cards and receive one blind match.\n\nThe aim is to replace quick judgement with curiosity, reflection and real conversation."
+    },
+    {
+      "_block": "text",
+      "heading": "The challenge",
+      "body": "Many Gen Z users say dating apps feel tiring and shallow. Endless swiping rewards quick choices based on photos, and conversations often end before they really start.\n\n**How might we make online dating feel more meaningful, without making it slower in a frustrating way?**"
+    },
+    {
+      "_block": "text",
+      "heading": "Research",
+      "body": "I reviewed literature on Gen Z dating habits and on app fatigue. Two ideas shaped the concept.\n\n- **Choice overload.** Too many options make each person feel replaceable.\n- **Self-Determination Theory** (Ryan and Deci, 2000). People stay engaged when they feel autonomy, competence and connection. Pressure and endless feeds do not create that.\n\nI also used principles from Universal Principles of UX (Pereyra, 2023) to guide decisions on scarcity, feedback and progressive disclosure."
+    },
+    {
+      "_block": "text",
+      "heading": "Design principles",
+      "body": "- **Less, but better.** Limit choice so that each match matters.\n- **Personality before photos.** Let people connect through words and voice first.\n- **Ritual, not routine.** Make opening the app feel like a moment, not a habit loop.\n- **Reward depth.** Reward real engagement, not volume."
+    },
+    {
+      "_block": "decisions",
+      "heading": "The solution",
+      "items": [
+        {
+          "title": "Daily three-card draw.",
+          "text": "Each day, users draw three cards for past, present and future. The cards set a reflective tone and give both people natural conversation prompts."
+        },
+        {
+          "title": "One blind match a day.",
+          "text": "Users receive a single match. For 24 hours they can only chat by text or voice. Profiles and photos are revealed after that, so first impressions come from personality."
+        },
+        {
+          "title": "Daily limits.",
+          "text": "One draw and one match a day. The limit turns scarcity into anticipation and removes the pressure to keep swiping."
+        },
+        {
+          "title": "Connection points.",
+          "text": "Thoughtful engagement earns connection points, which unlock new features. Progress comes from the quality of conversations, not the number of matches."
+        }
+      ],
+      "image": "/assets/unseen-5.webp",
+      "alt": "The Your Daily Spread screen, with three illustrated tarot cards face up: Justice, The Hanged Man and The Lovers."
+    },
+    {
+      "_block": "steps",
+      "caption": "One day in the concept",
+      "connected": true,
+      "items": [
+        {
+          "title": "Draw",
+          "text": "Choose three cards for past, present and future."
+        },
+        {
+          "title": "Match",
+          "text": "Receive one blind match."
+        },
+        {
+          "title": "Talk",
+          "text": "Chat by text or voice for 24 hours."
+        },
+        {
+          "title": "Reveal",
+          "text": "See the profile and photos."
+        }
+      ]
+    },
+    {
+      "_block": "images",
+      "caption": "Opening the app and choosing the cards.",
+      "layout": "phones",
+      "images": [
+        {
+          "image": "/assets/unseen-1.webp",
+          "alt": "The home screen. The daily draw shows a glowing blue doorway, the words Your path is waiting to unfold and a yellow button, Reveal Your Path."
+        },
+        {
+          "image": "/assets/unseen-2.webp",
+          "alt": "The Choose Your Cards screen. Justice and The Hanged Man are face up, a third space is empty and a row of cards waits face down."
+        }
+      ]
+    },
+    {
+      "_block": "text",
+      "heading": "What the screens show",
+      "body": "The screens cover the home page, the daily draw, the match and the text chat. Voice chat, the 24-hour reveal and connection points are part of the concept and do not appear in these screens."
+    },
+    {
+      "_block": "text",
+      "heading": "Visual design",
+      "body": "I built the interface with HeroUI so the design system stayed consistent within a short timeframe. The visual language draws on tarot: rich, dark tones, card illustrations and gentle reveal animations, balanced with clear, modern layouts that keep the app easy to use.\n\nYellow marks the main actions. A serif typeface gives titles a ceremonial tone, while a clean sans serif keeps longer text easy to read. An eye repeats on the back of every card. Card and scene illustrations were generated with AI."
+    },
+    {
+      "_block": "text",
+      "heading": "Reflection",
+      "body": "This project showed me how much constraints can shape behaviour. Taking choice away sounds negative, but here it became the main value of the product."
+    },
+    {
+      "_block": "text",
+      "heading": "Next step",
+      "body": "If I continued, I would:\n\n- test the blind match with real users to see if 24 hours feels right\n- explore safety and consent around the voice chat and the reveal\n- check that the tarot theme feels inclusive for users who do not believe in it, so it works as play rather than prediction"
+    }
+  ]
+}
